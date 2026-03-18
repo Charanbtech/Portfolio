@@ -11,41 +11,33 @@ interface LoadingType {
   isLoading: boolean;
   setIsLoading: (state: boolean) => void;
   setLoading: (percent: number) => void;
+  isMainMounted: boolean;
+  setIsMainMounted: (state: boolean) => void;
 }
 
 export const LoadingContext = createContext<LoadingType | null>(null);
 
 export const LoadingProvider = ({ children }: PropsWithChildren) => {
-  const [isLoading, setIsLoading] = useState(() => {
-    // Skip loading on mobile
-    if (window.innerWidth <= 768) return false;
-    return true;
-  });
+  const [isLoading, setIsLoading] = useState(true);
   const [loading, setLoading] = useState(0);
+  const [isMainMounted, setIsMainMounted] = useState(false);
 
   const value = {
     isLoading,
     setIsLoading,
     setLoading,
+    isMainMounted,
+    setIsMainMounted,
   };
   useEffect(() => {
-    // Auto-start animations on mobile since there's no 3D model
-    if (window.innerWidth <= 768) {
-      import("../components/utils/initialFX").then((module) => {
-        if (module.initialFX) {
-          setTimeout(() => {
-            module.initialFX();
-          }, 100);
-        }
-      });
-    }
+    // The Loading component will handle triggering the initialFX when the button auto-clicks
   }, []);
 
-  useEffect(() => {}, [loading]);
+  useEffect(() => { }, [loading]);
 
   return (
     <LoadingContext.Provider value={value as LoadingType}>
-      {isLoading && <Loading percent={loading} />}
+      {isLoading && <Loading />}
       <main className="main-body">{children}</main>
     </LoadingContext.Provider>
   );

@@ -1,241 +1,299 @@
+/* --- Professional Platinum Bento Theme --- */
+
 .techstack-new {
   position: relative;
   width: 100%;
   min-height: 100vh;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
   overflow: hidden;
-  padding: 80px 0;
+  padding: 120px 0;
+  /* Premium Light Background matching the rest of the site */
+  background-color: #f5f5f7; 
 }
 
-/* Video Background */
-.techstack-video-container {
+/* Subtle background circles for depth */
+.tech-bg-circle {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-}
-
-.techstack-video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* Dark Overlay */
-.techstack-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.5);
+  border-radius: 50%;
+  filter: blur(60px);
   z-index: 1;
-}
-
-/* Top gradient fade - blends with Work section above */
-.techstack-video-container::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 150px;
-  background: linear-gradient(to bottom, #0b080c 0%, transparent 100%);
-  z-index: 2;
   pointer-events: none;
+  opacity: 0.4;
 }
 
-/* Bottom gradient fade - blends with Contact section below */
-.techstack-video-container::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 150px;
-  background: linear-gradient(to top, #0b080c 0%, transparent 100%);
-  z-index: 2;
-  pointer-events: none;
+.circle-1 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(127, 64, 255, 0.15), transparent 70%);
+  top: 10%;
+  left: -5%;
 }
 
-/* Content */
+.circle-2 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(200, 200, 255, 0.2), transparent 70%);
+  bottom: 10%;
+  right: -5%;
+}
+
+.circle-3 {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(127, 64, 255, 0.1), transparent 70%);
+  top: 40%;
+  right: 20%;
+}
+
+/* Content Container */
 .techstack-content {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 0 20px;
+  max-width: var(--cMaxWidth);
+  padding: 0 5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-.techstack-content h2 {
-  font-size: 70px;
+/* Header Group */
+.techstack-header-group {
   text-align: center;
-  font-weight: 400;
-  text-transform: uppercase;
+  max-width: 700px;
   margin-bottom: 50px;
-  background: linear-gradient(180deg, #ffffff 0%, #c2a4ff 100%);
-  background-clip: text;
+}
+
+.techstack-header {
+  font-size: 65px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+
+.techstack-header span:first-child {
+  color: #1a1a1a;
+}
+
+.techstack-header span:last-child {
+  background: linear-gradient(45deg, #6830ff, #b359ff, #40c4ff, #6830ff);
+  background-size: 300% 300%;
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
-  color: transparent;
+  animation: txtGradientFlow 5s ease infinite;
 }
 
-/* Pyramid Container */
-.techstack-pyramid {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
+@keyframes txtGradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
-/* Each Row */
-.techstack-row {
+.techstack-subtitle {
+  font-size: 18px;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* Interactive Filter Tabs */
+.techstack-filters {
   display: flex;
-  justify-content: center;
-  gap: 10px;
   flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+  margin-bottom: 60px;
+  z-index: 10;
 }
 
-/* Tech Item */
-.techstack-item {
+.filter-btn {
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #555;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.filter-btn:hover {
+  background: rgba(255, 255, 255, 0.9);
+  color: #1a1a1a;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.filter-btn.active {
+  background: linear-gradient(135deg, #1a1a1a, #333333);
+  color: #fff;
+  border-color: #333;
+  box-shadow: 0 10px 25px rgba(26, 26, 26, 0.3), 0 0 15px rgba(104, 48, 255, 0.4);
+  transform: translateY(-2px);
+}
+
+/* 3D Bento Grid Layout */
+.techstack-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 20px;
+  width: 100%;
+  max-width: 1100px;
+  perspective: 1200px; /* Enable 3D perspective for cards */
+}
+
+/* Grid Cards (Glassmorphic) */
+.bento-card {
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 20px;
+  padding: 30px 20px;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 55px;
-  height: 68px;
-  padding: 8px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  transition: all 0.3s ease;
-  text-decoration: none;
-  cursor: pointer;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05), inset 0 0 15px rgba(255, 255, 255, 0.7);
+  transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  transform-style: preserve-3d;
+  position: relative;
 }
 
-.techstack-item:hover {
-  transform: translateY(-6px) scale(1.08);
-  background: rgba(194, 164, 255, 0.1);
-  border-color: var(--accentColor);
-  box-shadow: 0 8px 30px rgba(194, 164, 255, 0.25);
+/* Card State Filtering (Base states - GSAP handles transitions) */
+.active-card {
+  opacity: 1;
+  pointer-events: auto;
 }
 
-.techstack-item img {
-  width: 30px;
-  height: 30px;
-  object-fit: contain;
-  filter: grayscale(100%) contrast(1.2) brightness(1.5);
-  opacity: 0.85;
-  transition: filter 0.3s ease, opacity 0.3s ease;
+.inactive-card {
+  opacity: 0.15;
+  filter: grayscale(100%);
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.1);
 }
 
-.techstack-item:hover img {
-  filter: none;
+/* 3D Magnetic Hover Effect */
+.bento-card.active-card:hover {
+  background: rgba(255, 255, 255, 0.98);
+  border-color: rgba(127, 64, 255, 0.4);
+  box-shadow: 
+    0 40px 80px rgba(127, 64, 255, 0.25), 
+    0 15px 35px rgba(0, 0, 0, 0.1),
+    inset 0 0 30px rgba(255, 255, 255, 1);
+  z-index: 10;
+}
+
+/* Card Glow Effect */
+.card-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(127, 64, 255, 0.35), transparent 40%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: overlay;
+}
+
+.bento-card:hover .card-glow {
   opacity: 1;
 }
 
-.techstack-item span {
-  font-size: 9px;
-  color: rgba(255, 255, 255, 0.7);
-  margin-top: 5px;
+/* Inner Content for Parallax */
+.bento-card-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  transform: translateZ(20px); /* Pushes content forward in 3D space */
+  transition: transform 0.3s ease;
+}
+
+.bento-logo-wrapper {
+  width: 65px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: inset 0 2px 15px rgba(255,255,255,0.8), 0 5px 20px rgba(0,0,0,0.06);
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  padding: 14px;
+  position: relative;
+  z-index: 2;
+}
+
+.bento-card.active-card:hover .bento-logo-wrapper {
+  transform: scale(1.25) translateZ(45px);
+  background: #ffffff;
+  box-shadow: 0 20px 45px rgba(127, 64, 255, 0.3), inset 0 0 15px rgba(255,255,255,1);
+  border: 1px solid rgba(127, 64, 255, 0.2);
+}
+
+.bento-logo-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: all 0.3s ease;
+}
+
+.bento-card.inactive-card img {
+  opacity: 0.5;
+}
+
+.bento-name {
+  font-size: 16px;
+  font-weight: 800;
+  color: #444;
+  letter-spacing: 0.5px;
   text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 50px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  z-index: 2;
 }
 
-.techstack-item:hover span {
-  color: #fff;
+.bento-card.active-card:hover .bento-name {
+  color: var(--accentColor, #6830ff);
+  transform: translateZ(35px) scale(1.1);
+  text-shadow: 0 8px 15px rgba(127, 64, 255, 0.2);
 }
 
-/* Responsive */
-@media screen and (max-width: 1200px) {
-  .techstack-content {
-    max-width: 900px;
-  }
-  
-  .techstack-item {
-    width: 50px;
-    height: 62px;
-  }
-  
-  .techstack-item img {
-    width: 26px;
-    height: 26px;
-  }
-  
-  .techstack-item span {
-    font-size: 8px;
-  }
-}
-
+/* Responsive Grid Adjustments */
 @media screen and (max-width: 900px) {
-  .techstack-content h2 {
-    font-size: 50px;
-    margin-bottom: 35px;
+  .techstack-header { font-size: 50px; }
+  .techstack-bento-grid {
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 15px;
   }
-  
-  .techstack-pyramid {
-    gap: 8px;
-  }
-  
-  .techstack-row {
-    gap: 8px;
-  }
-  
-  .techstack-item {
-    width: 45px;
-    height: 56px;
-    padding: 6px;
-  }
-  
-  .techstack-item img {
-    width: 22px;
-    height: 22px;
-  }
-  
-  .techstack-item span {
-    font-size: 7px;
-    max-width: 42px;
-  }
+  .bento-card { padding: 20px 15px; }
+  .bento-logo-wrapper { width: 40px; height: 40px; }
+  .bento-name { font-size: 12px; }
 }
 
 @media screen and (max-width: 600px) {
-  .techstack-content h2 {
-    font-size: 36px;
-  }
+  .techstack-header { font-size: 38px; }
+  .techstack-subtitle { font-size: 15px; }
+  .techstack-filters { gap: 10px; }
+  .filter-btn { padding: 10px 18px; font-size: 13px; }
   
-  .techstack-pyramid {
-    gap: 6px;
+  .techstack-bento-grid {
+    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+    gap: 12px;
   }
-  
-  .techstack-row {
-    gap: 6px;
-  }
-  
-  .techstack-item {
-    width: 40px;
-    height: 50px;
-    padding: 5px;
-    border-radius: 8px;
-  }
-  
-  .techstack-item img {
-    width: 20px;
-    height: 20px;
-  }
-  
-  .techstack-item span {
-    font-size: 6px;
-    max-width: 38px;
-    margin-top: 3px;
-  }
+  .bento-card { border-radius: 15px; padding: 15px 10px; }
+  .bento-logo-wrapper { width: 35px; height: 35px; }
+  .bento-name { font-size: 11px; }
 }

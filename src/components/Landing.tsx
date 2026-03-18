@@ -1,37 +1,32 @@
 import { PropsWithChildren } from "react";
 import "./styles/Landing.css";
-import { config } from "../config";
+import TypewriterName from "./TypewriterName";
 
 const Landing = ({ children }: PropsWithChildren) => {
-  const nameParts = config.developer.fullName.split(" ");
-  const firstName = nameParts[0] || config.developer.name;
-  const lastName = nameParts.slice(1).join(" ") || "";
-
   return (
     <>
       <div className="landing-section" id="landingDiv">
         <div className="landing-container">
-          <div className="landing-intro">
-            <h2>Hello! I'm</h2>
-            <h1>
-              {firstName.toUpperCase()}
-              {' '}
-              <br />
-              {lastName && <span>{lastName.toUpperCase()}</span>}
-            </h1>
+          <div className="landing-content-left">
+            <div className="landing-intro">
+              <TypewriterName />
+            </div>
+            <div className="landing-info">
+              <h2 className="landing-info-h2">
+                AI / ML Engineer | Deep Learning | Computer Vision | Full-Stack AI Systems
+              </h2>
+              <p className="landing-tagline">
+                Building scalable, production-ready intelligent systems with expertise in NLP, Computer Vision, and real-time ML pipelines.
+              </p>
+            </div>
           </div>
-          <div className="landing-info">
-            <h3>An</h3>
-            <h2 className="landing-info-h2">
-              <div className="landing-h2-1">AI Engineer</div>
-            </h2>
-            <h2>
-              <div className="landing-h2-info">Full-Stack Developer</div>
-            </h2>
-          </div>
-          {/* Mobile photo - shows only on mobile when 3D character is hidden */}
-          <div className="mobile-photo">
-            <img src="/images/mypicnbg.png" alt="Redoyanul Haque" />
+
+          <div className="landing-content-right">
+            <img
+              src="/images/new_hero.png"
+              alt="CHARAN B Portrait"
+              className="hero-portrait"
+            />
           </div>
         </div>
         {children}

@@ -1,83 +1,91 @@
 .header {
   display: flex;
-  max-width: var(--cMaxWidth);
-  width: var(--cWidth);
-  justify-content: space-between;
-  padding: 15px 0px;
-  margin-bottom: -80px;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 30px;
   box-sizing: border-box;
   position: fixed;
   left: 50%;
   transform: translateX(-50%);
-  top: 0;
+  top: 20px;
   z-index: 9999;
+  width: max-content;
+  
+  /* Bright, Light Glassmorphic Pill Effect */
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05), inset 0 0 15px rgba(255, 255, 255, 0.5);
+  transition: all 0.4s ease;
 }
+
+.header a, .header ul li {
+  color: #1a1a1a !important; /* Force dark text for visibility on light background */
+}
+
 .header ul {
   font-size: 11px;
   display: flex;
-  flex-direction: column;
+  flex-direction: row; /* Force row to look like a dock */
+  flex-wrap: wrap; /* Allows wrapping on tiny screens so no overflow occurs */
   margin: 0;
   padding: 0;
   list-style: none;
-  column-gap: 20px;
-  row-gap: 6px;
-  align-items: end;
+  column-gap: 12px;
+  row-gap: 5px;
+  align-items: center;
+  justify-content: center;
 }
+
 .header ul li {
   margin-left: 0px;
-  letter-spacing: 0.8px;
-  color: #ccc;
+  letter-spacing: 0.5px;
   font-weight: 600;
   cursor: pointer;
 }
-.navbar-connect {
-  position: absolute;
-  display: none;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  font-size: 13px;
-  letter-spacing: 0.8px;
-  font-weight: 500;
+
+@media only screen and (max-width: 768px) {
+  .header {
+    width: 95vw;
+    padding: 10px 12px;
+    border-radius: 25px;
+    top: 10px;
+  }
+  .header ul {
+    column-gap: 10px;
+    font-size: 10px;
+  }
 }
-.navbar-title {
-  font-weight: 700;
-  font-size: 13px;
-  letter-spacing: 0.2px;
-}
+
 @media only screen and (min-width: 500px) {
   .header {
-    padding: 20px 0px;
+    padding: 14px 40px;
   }
   .header ul {
-    flex-direction: row;
-    align-items: center;
+    column-gap: 35px;
+    font-size: 13px;
+  }
+}
+
+@media only screen and (min-width: 900px) {
+  .header {
+    padding: 16px 50px;
+  }
+  .header ul {
+    column-gap: 50px;
     font-size: 14px;
   }
-  .header ul li {
-    color: #eae5ec;
-  }
-  .navbar-title {
-    font-size: 16px;
-  }
 }
-@media only screen and (min-width: 900px) {
-  .navbar-connect {
-    display: block;
-  }
-}
+
 @media only screen and (min-width: 1200px) {
   .header {
-    padding: 35px 0px;
+    padding: 18px 60px;
+    top: 30px;
   }
   .header ul {
-    column-gap: 80px;
-    font-size: 16px;
-  }
-  .navbar-connect {
-    font-size: 16px;
-  }
-  .navbar-title {
-    font-size: 18px;
+    column-gap: 70px;
+    font-size: 15px;
   }
 }

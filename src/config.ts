@@ -1,193 +1,201 @@
 export const config = {
     developer: {
-        name: "Redoyanul",
-        fullName: "Redoyanul Haque",
+        name: "CHARAN B",
+        fullName: "CHARAN B",
         title: "AI & Full-Stack Developer",
         description: "AI & Full-Stack Developer building intelligent systems and modern web applications. Passionate about machine learning, deep learning, and creating next-gen autonomous agents."
     },
     social: {
-        github: "red1-for-hek",
-        email: "redoyanul1234@gmail.com",
-        location: "Bangladesh"
+        github: "Charanbtech",
+        email: "charanbsd25@gmail.com",
+        location: "Tiruppur, Tamil Nadu 638103"
     },
     about: {
         title: "About Me",
-        description: "I am a self-taught AI & Full-Stack Developer from Bangladesh. I build intelligent systems, chatbots, and modern web applications. My expertise includes Machine Learning, Deep Learning, NLP, and Full-Stack Web Development with React, Node.js, and Python. Currently building next-gen AI Agents and JARVIS-like Personal Assistants. I have a competitive programming mindset and a deep passion for automation. Code is poetry, AI is the canvas."
+        description: [
+            "I’m an AI/ML Engineer specializing in deep learning, computer vision, and intelligent system development.",
+            "My work focuses on building end-to-end machine learning pipelines and real-time AI applications, including vision-based systems and interactive Unity-driven experiences.",
+            "I’m particularly interested in scalable AI architectures that bridge research, embedded systems, and production deployment."
+        ]
     },
     experiences: [
         {
-            position: "Learning Something New",
-            company: "Self-Development",
-            period: "2025 - Present",
-            location: "Bangladesh",
-            description: "Continuously exploring emerging technologies, researching advanced AI systems, and pushing the boundaries of what's possible in tech.",
+            position: "Research Contributor",
+            company: "IITM Pravartak Technologies Foundation",
+            period: "Jan 2025 – Present",
+            location: "Chennai",
+            description: "Contributing to research projects involving deep learning and natural language processing, focusing on real-world data analysis and AI model development.",
             responsibilities: [
-                "Researching cutting-edge AI and ML technologies",
-                "Experimenting with new frameworks and tools",
-                "Contributing to open-source projects",
-                "Building innovative personal projects"
+                "Developing deep learning models and NLP architectures",
+                "Analyzing real-world datasets for AI research",
+                "Collaborating on technological advancement initiatives"
             ],
-            technologies: ["Research", "Innovation", "Open Source", "New Tech"]
+            technologies: ["Deep Learning", "NLP", "Python", "Data Analysis", "Research"]
         },
         {
-            position: "AI Engineer",
-            company: "Freelance & Projects",
-            period: "2025",
-            location: "Bangladesh",
-            description: "Developing intelligent AI systems, chatbots, and machine learning solutions. Building next-gen conversational AI agents and JARVIS-like personal assistants.",
+            position: "AI Engineering Intern",
+            company: "IGRAD AI LABS PRIVATE LIMITED",
+            period: "Sep 2025 – Nov 2025",
+            location: "Remote / Hybrid",
+            description: "Developed an AI-powered system for automatic cricket highlight generation using computer vision and deep learning.",
             responsibilities: [
-                "Building AI-powered chatbots and conversational agents",
-                "Developing machine learning models with TensorFlow and PyTorch",
-                "Working with LLMs and transformer architectures",
-                "Creating autonomous AI systems and automation tools"
+                "Implemented end-to-end video clipping and merging pipelines",
+                "Utilized Python, OpenCV, and MoviePy to streamline highlight creation",
+                "Applied deep learning models for action recognition in sports footage"
             ],
-            technologies: ["Python", "TensorFlow", "PyTorch", "LLMs", "NLP", "AI Agents"]
+            technologies: ["Computer Vision", "Python", "OpenCV", "MoviePy", "Deep Learning"]
         },
         {
-            position: "Full-Stack Developer",
-            company: "Freelance & Projects",
-            period: "2024",
-            location: "Bangladesh",
-            description: "Built complete web applications from frontend to backend. Developed responsive UIs, RESTful APIs, and database solutions for various clients and projects.",
+            position: "B.Tech in Computer Science and Business Systems",
+            company: "K. S. Rangasamy College of Technology",
+            period: "Sep 2023 – Present",
+            location: "Tiruchengode",
+            description: "Focused on AI, data science, and full-stack development, with active involvement in projects, hackathons, and technical research. Current CGPA: 8.9",
             responsibilities: [
-                "Developing full-stack web applications using React and Node.js",
-                "Building RESTful APIs and integrating databases",
-                "Creating responsive and interactive user interfaces",
-                "Deploying and maintaining web applications"
+                "Studying core computer science and business systems methodologies",
+                "Leading technical research and full-stack AI development projects",
+                "Participating in competitive hackathons and Codeathons"
             ],
-            technologies: ["React", "Node.js", "MongoDB", "Express", "Next.js", "TypeScript"]
+            technologies: ["Java", "Python", "Data Science", "Software Engineering", "AI"]
         },
         {
-            position: "Python Developer",
-            company: "Self-Taught & Projects",
-            period: "2023",
-            location: "Bangladesh",
-            description: "Dove deep into Python programming, building automation scripts, bots, and mastering the fundamentals of software development and problem-solving.",
-            responsibilities: [
-                "Learning Python programming and core concepts",
-                "Building automation scripts and Discord bots",
-                "Exploring data structures and algorithms",
-                "Participating in competitive programming"
-            ],
-            technologies: ["Python", "Automation", "Scripting", "Discord.py", "Problem Solving"]
-        },
-        {
-            position: "Graphic Designer",
-            company: "Freelance",
-            period: "2022",
-            location: "Bangladesh",
-            description: "Started my creative journey as a graphic designer, creating logos, banners, and visual content. This sparked my passion for technology and digital creation.",
-            responsibilities: [
-                "Designing logos and brand identity materials",
-                "Creating social media graphics and banners",
-                "Working with clients on creative projects",
-                "Learning design principles and visual aesthetics"
-            ],
-            technologies: ["Photoshop", "Illustrator", "Canva", "Figma", "Visual Design"]
-        },
-        {
-            position: "Microsoft Office",
-            company: "Begin Learning",
-            period: "2021",
-            location: "Bangladesh",
-            description: "Started my journey into the digital world by learning Microsoft Office tools. This foundational step introduced me to computers and sparked my curiosity for technology.",
-            responsibilities: [
-                "Learning Microsoft Word, Excel, and PowerPoint",
-                "Creating documents and presentations",
-                "Understanding basic computer operations",
-                "Building foundational digital skills"
-            ],
-            technologies: ["MS Word", "MS Excel", "MS PowerPoint", "Computer Basics"]
+            position: "Higher Secondary Education (12th Grade)",
+            company: "Bharathi Matric Higher Secondary School",
+            period: "2022 – 2023",
+            location: "",
+            description: "Focused on core subjects and secured 81.2% in the board examinations.",
+            responsibilities: [],
+            technologies: []
         }
     ],
     projects: [
         {
             id: 1,
-            title: "Drishti",
-            category: "AI / LLM",
-            technologies: "Python, PyTorch, Transformers, FastAPI, React, MongoDB",
-            image: "/images/drishti.png",
-            description: "Bangladesh's first intelligent advanced AI chatbot powered by a custom Large Language Model. Features natural language understanding, contextual conversations, and multilingual support including Bengali."
+            title: "IWI – Intelligent Wearable Interfaces",
+            category: "AI / Hardware",
+            technologies: "Mobile ML Pipeline, Bluetooth, Arduino",
+            image: "/images/iwi_glove.png",
+            description: "Developed a wearable smart glove that converts hand gestures into real-time text and speech using a mobile ML pipeline and Bluetooth data transmission. Enabled independent communication for deaf and mute users with offline AI processing."
         },
         {
             id: 2,
-            title: "VoteChain",
-            category: "Blockchain",
-            technologies: "Solidity, Web3.js, React, Ethereum, IPFS, MetaMask, Node.js",
-            image: "/images/votechain.png",
-            description: "A decentralized election system built on blockchain technology ensuring transparent, tamper-proof, and verifiable voting. Features smart contracts for vote integrity and real-time result tracking."
+            title: "Temporal Gesture Intelligence Engine",
+            category: "AI / NLP",
+            technologies: "Python, MediaPipe, Bi-GRU, Conversational AI",
+            image: "/images/temporal_gesture.png",
+            description: "Built a motion-driven sign language framework supporting video-to-text and text-to-gesture interaction. Implemented MediaPipe keypoint extraction, Bi-GRU temporal modeling, and embedding-based retrieval for real-time accessibility."
         },
         {
             id: 3,
-            title: "EIE - Earthquake Impact Estimator",
-            category: "IoT / Hardware",
-            technologies: "Arduino, C++, IoT Sensors, Python, ML, React",
-            image: "/images/eie.png",
-            description: "A practical circuit-based IoT system utilizing Arduino to predict earthquakes before they strike. Integrates hardware sensors for real-time seismic detection and impact estimation."
+            title: "Telugu Data Augmentation for NLP",
+            category: "AI / NLP",
+            technologies: "Python, BERT, Universal Dependencies",
+            image: "/images/telugu.png",
+            description: "Created a Telugu data pipeline for balanced NER and POS annotations using Universal Dependencies standards. Fine-tuned a BERT-based model achieving 91.9% POS and 89% NER accuracy, generating 20K+ high-quality samples."
         },
         {
             id: 4,
-            title: "GameKroy",
-            category: "Full Stack",
-            technologies: "React, Node.js, MongoDB, Express, Stripe, TailwindCSS",
-            image: "/images/gamekroy.png",
-            description: "A full-featured e-commerce platform for gaming products. Includes user authentication, product catalog, shopping cart, secure payments, order tracking, and admin dashboard."
+            title: "Thozhan – Offline AI Voice Assistant",
+            category: "AI Voice",
+            technologies: "Python, Whisper, SpeechBrain, Custom NLP",
+            image: "/images/thozhan.png",
+            description: "Developed a secure offline voice assistant with speaker authentication, Tanglish speech understanding, and intent-based automation. Integrated Whisper and SpeechBrain for real-time operations without internet dependency."
         },
         {
             id: 5,
-            title: "RedxChess",
-            category: "AI / Game Engine",
-            technologies: "Python, C++, Neural Networks, Bitboards, UCI Protocol",
-            image: "/images/redxchess.png",
-            description: "A high-performance chess engine rated 3640 ELO. Features advanced search algorithms, neural network evaluation, and optimized bitboard representation for lightning-fast move generation."
-        },
-        {
-            id: 6,
-            title: "Floodhub",
-            category: "AI / ML",
-            technologies: "Python, TensorFlow, Pandas, React, FastAPI, GIS",
-            image: "/images/floodhub.png",
-            description: "A flood prediction model specifically designed for Bangladesh's river systems. Analyzes weather patterns, water levels, and historical data to provide accurate flood forecasts and alerts."
-        },
-        {
-            id: 7,
-            title: "Phoenix",
-            category: "AI Assistant",
-            technologies: "Python, Speech Recognition, PyAutoGUI, OpenAI API, Tkinter",
-            image: "/images/phoenix.png",
-            description: "A JARVIS-inspired personal AI desktop assistant. Controls system functions, manages tasks, answers queries, automates workflows, and provides voice-activated computing experience."
-        },
-        {
-            id: 8,
-            title: "HekTools",
-            category: "Security / Android",
-            technologies: "Kotlin, Android SDK, Firebase, Python, Encryption",
-            image: "/images/hektools.png",
-            description: "An advanced Android monitoring and security research tool. Features remote device management, activity logging, and encrypted data transmission for security testing purposes."
+            title: "PriceHawk – AI-Powered Smart Deal Tracker",
+            category: "Full Stack AI",
+            technologies: "Flask, React, MongoDB Atlas, Docker",
+            image: "/images/pricehawk.png",
+            description: "Built a full-stack AI web application for real-time price tracking and future price prediction across e-commerce platforms. Implemented semantic product matching, intelligent deal recommendations, and time-series forecasting."
         }
     ],
     contact: {
-        email: "redoyanul1234@gmail.com",
-        github: "https://github.com/red1-for-hek",
-        linkedin: "https://linkedin.com/in/red1-for-hek",
+        email: "charanbsd25@gmail.com",
+        github: "http://github.com/Charanbtech",
+        linkedin: "https://www.linkedin.com/in/charanbsd25/",
         twitter: "https://x.com/red_1_ul",
         facebook: "https://www.facebook.com/redoyanulhaque.hacker.official",
-        instagram: "https://www.instagram.com/red_1_ul"
+        instagram: "https://www.instagram.com/_._charan_._01?utm_source=qr&igsh=MW43bzRld2Jib3Z2ag=="
     },
     skills: {
-        develop: {
-            title: "AI DEVELOPER",
-            description: "Building intelligent systems & AI solutions",
-            details: "Developing AI agents, chatbots, and machine learning models using Python, TensorFlow, and PyTorch. Specializing in LLMs, NLP, deep learning, and autonomous systems.",
-            tools: ["Python", "TensorFlow", "PyTorch", "OpenCV", "Scikit-learn", "LLMs", "NLP", "Deep Learning", "Chatbots", "AI Agents"]
+        aiData: {
+            title: "AI & DATA",
+            description: "Deep Learning, NLP & Data Science",
+            details: "Developing machine learning models, natural language processing pipelines, and deep learning algorithms using PyTorch and Python. Specializing in computer vision and scalable data analysis.",
+            tools: ["Python", "PyTorch", "Pandas", "NumPy", "SQL", "Deep Learning Algorithms", "NLP Techniques"]
         },
-        design: {
+        fullStack: {
             title: "FULL-STACK",
-            description: "Modern web development & scalable applications",
-            details: "Building responsive and performant web applications using React, Next.js, Node.js, and databases. Creating seamless user experiences with modern UI/UX principles.",
-            tools: ["React", "Next.js", "Node.js", "TypeScript", "MongoDB", "PostgreSQL", "TailwindCSS", "REST APIs", "Docker", "Git"]
+            description: "Web & Mobile Application Development",
+            details: "Building responsive web and mobile applications from end-to-end. Experienced with React.js, Node.js, and Flutter for cross-platform app development.",
+            tools: ["Java", "React.js", "Node.js", "Flutter", "Android Studio", "Postman", "Jupyter Notebook"]
+        },
+        computerVision: {
+            title: "CV & EMBEDDED",
+            description: "Computer Vision & Embedded AI Systems",
+            details: "Designing real-time vision pipelines and deploying AI into edge and embedded environments. From gesture recognition wearables to sports analytics, I bridge hardware with intelligent perception.",
+            tools: ["OpenCV", "MediaPipe", "Arduino", "Raspberry Pi", "YOLO", "TensorFlow Lite", "Bluetooth"]
         }
-    }
+    },
+    certificates: [
+        {
+            id: 1,
+            title: "Google Android Developer",
+            issuer: "Google",
+            date: "2024",
+            description: "Professional certification demonstrating expertise in Android app development, Kotlin, and modern mobile architectures.",
+            link: "https://drive.google.com/drive/folders/1AfjFLzB-VtLS_or7bxlfxYK80egEW9eV?usp=sharing"
+        },
+        {
+            id: 2,
+            title: "Google IT Automation with Python",
+            issuer: "Google",
+            date: "2024",
+            description: "Professional Certificate to gain skills in Python, Git, and IT automation, demonstrating proficiency in scripting and modern IT practices.",
+            link: "https://drive.google.com/drive/folders/1AfjFLzB-VtLS_or7bxlfxYK80egEW9eV?usp=sharing"
+        },
+        {
+            id: 3,
+            title: "Core Java Certification",
+            issuer: "Technical Training",
+            date: "2024",
+            description: "Demonstrated proficiency in Core Java programming concepts, object-oriented principles, and application development.",
+            link: "https://drive.google.com/drive/folders/1AfjFLzB-VtLS_or7bxlfxYK80egEW9eV?usp=sharing"
+        },
+        {
+            id: 4,
+            title: "EduSkills Foundation Certification",
+            issuer: "EduSkills Foundation",
+            date: "2024",
+            description: "Completed rigorous technical training and certification through EduSkills Foundation across modern tech domains.",
+            link: "https://drive.google.com/drive/folders/1AfjFLzB-VtLS_or7bxlfxYK80egEW9eV?usp=sharing"
+        },
+        {
+            id: 5,
+            title: "PSG College of Technology Certification",
+            issuer: "PSG Tech",
+            date: "2024",
+            description: "Recognized for technical excellence, participation in advanced workshops, and skill-building symposiums.",
+            link: "https://drive.google.com/drive/folders/1AfjFLzB-VtLS_or7bxlfxYK80egEW9eV?usp=sharing"
+        },
+        {
+            id: 6,
+            title: "Kumaraguru College of Technology (KCT)",
+            issuer: "KCT",
+            date: "2023",
+            description: "Certificate of achievement and participation in Hackathons, demonstrating practical engineering application.",
+            link: "https://drive.google.com/drive/folders/1AfjFLzB-VtLS_or7bxlfxYK80egEW9eV?usp=sharing"
+        },
+        {
+            id: 7,
+            title: "Kongu Engineering College (KEC)",
+            issuer: "KEC",
+            date: "2023",
+            description: "Certificate demonstrating active technical involvement, competitive programming, and skill execution.",
+            link: "https://drive.google.com/drive/folders/1AfjFLzB-VtLS_or7bxlfxYK80egEW9eV?usp=sharing"
+        }
+    ]
 };
 
 

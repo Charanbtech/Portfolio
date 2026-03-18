@@ -12,52 +12,36 @@ const Contact = () => {
     const contactTimeline = gsap.timeline({
       scrollTrigger: {
         trigger: ".contact-section",
-        start: "top 80%",
-        end: "bottom center",
-        toggleActions: "play none none none",
+        start: "top 85%",
+        toggleActions: "play none none reverse", // Replays when scrolled into view
       },
     });
 
-    // Animate title from bottom
-    contactTimeline.fromTo(
-      ".contact-section h3",
-      {
-        opacity: 0,
-        y: 50,
-      },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.8,
-        ease: "power3.out",
-      }
+    // 1. Animate outer container popped in
+    contactTimeline.fromTo(".contact-container", 
+      { opacity: 0, y: 80, scale: 0.95, rotationX: 10 },
+      { opacity: 1, y: 0, scale: 1, rotationX: 0, duration: 1.2, ease: "expo.out", transformOrigin: "bottom center" }
+    )
+    // 2. Animate title with a blur reveal
+    .fromTo(".contact-section h3",
+      { opacity: 0, y: 40, filter: "blur(10px)" },
+      { opacity: 1, y: 0, filter: "blur(0px)", duration: 1, ease: "power3.out" },
+      "-=0.8"
+    )
+    // 3. Animate contact boxes with stagger
+    .fromTo(".contact-box",
+      { opacity: 0, y: 40, scale: 0.9 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.8, stagger: 0.15, ease: "back.out(1.5)" },
+      "-=0.6"
     );
 
-    // Animate contact boxes with stagger from bottom
-    contactTimeline.fromTo(
-      ".contact-box",
-      {
-        opacity: 0,
-        y: 50,
-      },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.6,
-        stagger: 0.15,
-        ease: "power3.out",
-      },
-      "-=0.4"
-    );
-
-    // Clean up
     return () => {
       contactTimeline.kill();
     };
   }, []);
 
   return (
-    <div className="contact-section section-container" id="contact">
+    <div className="contact-section" id="contact">
       <div className="contact-container">
         <h3>{config.developer.fullName}</h3>
         <div className="contact-flex">
@@ -92,24 +76,6 @@ const Contact = () => {
               className="contact-social"
             >
               Linkedin <MdArrowOutward />
-            </a>
-            <a
-              href={config.contact.twitter}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-cursor="disable"
-              className="contact-social"
-            >
-              Twitter <MdArrowOutward />
-            </a>
-            <a
-              href={config.contact.facebook}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-cursor="disable"
-              className="contact-social"
-            >
-              Facebook <MdArrowOutward />
             </a>
             <a
               href={config.contact.instagram}

@@ -38,7 +38,7 @@
 
 .what-box-in {
   flex-direction: column;
-  height: 500px;
+  height: 600px;
   margin-left: 200px;
   position: relative;
   display: flex;
@@ -46,8 +46,8 @@
 
 .what-content {
   width: 450px;
-  height: 33%;
-  min-height: 50%;
+  height: 33.33%;
+  min-height: 33.33%;
   transition: 0.5s;
   /* border: 0.5px dashed rgba(255, 255, 255, 0.3); */
   position: relative;
@@ -57,14 +57,14 @@
 
 .what-noTouch:hover,
 .what-content-active {
-  min-height: 67%;
+  min-height: 50%;
   padding: 40px 50px;
 }
 
 .what-noTouch:hover~.what-content,
 .what-box-in:hover .what-noTouch:not(:hover),
 .what-content.what-sibling {
-  min-height: 33%;
+  min-height: 25%;
   padding: 10px 50px;
 }
 
@@ -89,29 +89,14 @@
   opacity: 0.3;
 }
 
+/* Text hidden by default — GSAP animates it in on scroll */
 .what-content-in {
   opacity: 0;
-  animation: whatFlicker 0.5s 1 forwards;
-  animation-delay: 1s;
+  height: 100%;
+  overflow: hidden;
 }
 
-@keyframes whatFlicker {
-
-  0%,
-  25%,
-  35%,
-  60% {
-    opacity: 0;
-  }
-
-  30%,
-  50%,
-  40%,
-  100% {
-    opacity: 1;
-  }
-}
-
+/* Corner brackets — hidden by default, snap in via .what-corners-in (added by GSAP) */
 .what-content::before,
 .what-corner::before,
 .what-content::after,
@@ -120,16 +105,17 @@
   width: 10px;
   height: 10px;
   position: absolute;
-  border: 4px solid #fff;
+  border: 3px solid currentColor;
   opacity: 0;
-  animation: whatCorners 0.2s 1 forwards;
-  animation-delay: 0.5s;
+  transition: opacity 0.12s ease;
 }
 
-@keyframes whatCorners {
-  100% {
-    opacity: 1;
-  }
+/* When GSAP adds .what-corners-in to the section, all corners snap visible */
+.what-corners-in .what-content::before,
+.what-corners-in .what-corner::before,
+.what-corners-in .what-content::after,
+.what-corners-in .what-corner::after {
+  opacity: 1;
 }
 
 .what-content::before {
@@ -166,7 +152,7 @@
   right: 20px;
   width: 25px;
   height: 25px;
-  border: 1px solid #fff;
+  border: 1px solid #1a1a1a;
 }
 
 .what-arrow::before {
@@ -175,8 +161,8 @@
   top: 40%;
   left: 50%;
   transform: translate(-50%, -50%) rotate(-45deg);
-  border-left: 1px solid #fff;
-  border-bottom: 1px solid #fff;
+  border-left: 1px solid #1a1a1a;
+  border-bottom: 1px solid #1a1a1a;
   transition: 0.5s;
   width: 10px;
   height: 10px;
@@ -187,6 +173,7 @@
   transform: translate(-50%, -20%) rotate(-225deg);
 }
 
+/* Horizontal border lines — GSAP animates scaleX on the SVG from center outward */
 .what-border1 {
   position: absolute;
   top: 0;
@@ -194,20 +181,20 @@
   left: 50%;
   transform: translateX(-50%);
   height: 100%;
-  transition: 0.5s;
-  max-width: 0%;
-  overflow: hidden;
-  opacity: 0.8;
-  animation: whatBorders 1.2s 1 forwards;
+  /* no overflow clipping: GSAP uses scaleX on the SVG, not max-width */
+  pointer-events: none;
 }
 
 .what-border1 svg {
   position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 450px;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
 
+/* Vertical border lines — GSAP animates scaleY on the SVG from center outward */
 .what-border2 {
   position: absolute;
   top: 50%;
@@ -215,20 +202,20 @@
   left: 0;
   transform: translateY(-50%);
   height: 100%;
-  max-height: 0%;
-  overflow: hidden;
-  transition: 0.5s;
-  opacity: 0.8;
-  animation: whatBorders 1.2s 1 forwards;
+  /* no overflow clipping: GSAP uses scaleY on the SVG, not max-height */
+  pointer-events: none;
 }
 
 .what-border2 svg {
-  height: 500px;
-  top: 50%;
-  transform: translateY(-50%);
   position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
 
+/* second .what-content-in rule (layout) */
 .what-content-in {
   height: 100%;
   overflow: hidden;
@@ -243,17 +230,7 @@
   margin-bottom: 5px;
 }
 
-@keyframes whatBorders {
-  80% {
-    opacity: 0.8;
-  }
 
-  100% {
-    max-height: 100%;
-    max-width: 100%;
-    opacity: 0.2;
-  }
-}
 
 .what-content-flex {
   display: flex;
@@ -265,8 +242,8 @@
   font-size: 13px;
   font-weight: 400;
   padding: 2px 7px;
-  background-color: rgba(255, 255, 255, 0.15);
-  border: 1px solid #ffffff50;
+  background-color: rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.2);
   border-radius: 30px;
 }
 
@@ -282,7 +259,7 @@
   }
 
   .what-box-in {
-    height: 400px;
+    height: 500px;
   }
 
   .what-content h3 {
@@ -332,7 +309,7 @@
   }
 
   .what-box-in {
-    height: 500px;
+    height: 600px;
     margin-left: -50px;
   }
 
@@ -347,14 +324,14 @@
 
   .what-noTouch:hover,
   .what-content-active {
-    min-height: 67%;
+    min-height: 50%;
     padding: 50px;
   }
 
   .what-noTouch:hover~.what-content,
   .what-box-in:hover .what-noTouch:not(:hover),
   .what-content.what-sibling {
-    min-height: 33%;
+    min-height: 25%;
     padding: 10px 50px;
   }
 }
@@ -375,7 +352,7 @@
   }
 
   .what-box:last-child {
-    height: 500px;
+    height: 600px;
   }
 
   .what-box {
@@ -390,7 +367,7 @@
 
   .what-box-in {
     margin-left: 0px;
-    height: 450px;
+    height: 550px;
   }
 
   .what-content h5,

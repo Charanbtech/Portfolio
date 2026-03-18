@@ -1,21 +1,82 @@
 .about-section {
   display: flex;
   align-items: center;
-  justify-content: left;
-  place-items: center;
+  justify-content: center;
   position: relative;
   opacity: 1;
   height: auto;
-  width: var(--cWidth);
-  margin: auto;
-}
-.about-me {
-  padding: 40px 0px;
-  padding-bottom: 0;
   width: 100%;
-  max-width: calc(100% - 15px);
+  max-width: var(--cMaxWidth);
+  margin: auto;
+  padding: 80px 5%;
 }
-.about-me h3 {
+
+.about-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  width: 100%;
+  max-width: var(--cWidth);
+  align-items: center;
+}
+
+.about-image-col {
+  display: flex;
+  justify-content: center;
+  order: 1;
+}
+
+.about-portrait {
+  width: 100%;
+  max-width: 350px;
+  height: auto;
+  object-fit: cover;
+  border-radius: 12px;
+  /* 1. Soft fade effect mask mapping to the right */
+  -webkit-mask-image: linear-gradient(to right, black 80%, transparent 100%);
+  mask-image: linear-gradient(to right, black 80%, transparent 100%);
+  /* 3. Soft shadow underneath */
+  filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.06));
+
+  /* 2. Setup starting state for scroll animation */
+  opacity: 0;
+  transform: translateY(20px);
+  will-change: transform, opacity, filter;
+  transition: transform 300ms ease, filter 300ms ease;
+
+  /* 7. Consistency - subtle purple accent */
+  border-bottom: 2px solid rgba(194, 164, 255, 0.1);
+}
+
+/* IntersectionObserver trigger */
+.about-portrait.animate-in {
+  animation: aboutImageLoad 700ms ease-in-out forwards;
+}
+
+/* 4. Slight hover effect */
+.about-portrait.animate-in:hover {
+  transform: scale(1.02);
+  filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.1)) brightness(1.03);
+}
+
+@keyframes aboutImageLoad {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.about-text-col {
+  order: 2;
+  text-align: left;
+}
+
+.about-text-col h3.title {
   font-size: 18px;
   text-transform: uppercase;
   letter-spacing: 4px;
@@ -24,78 +85,68 @@
   margin-bottom: 15px;
 }
 
-.about-me p {
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 26px;
-  letter-spacing: 0.5px;
-  word-spacing: 2px;
+.about-text-col p.para {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #1a1a1a;
+  text-align: left;
+  margin-bottom: 20px;
+}
+.about-text-col p.para:last-child {
+  margin-bottom: 0;
 }
 
-.about-me .split-word {
-  display: inline-block;
-  margin-right: 0.3em;
-}
-
-.about-me .split-line {
-  display: block;
-}
-
-@media only screen and (min-width: 600px) {
-  .about-section {
-    justify-content: center;
-  }
-  .about-me {
-    width: 500px;
-  }
-  .about-me h3 {
+@media only screen and (min-width: 768px) {
+  .about-text-col h3.title {
     font-size: 22px;
     letter-spacing: 6px;
   }
-  .about-me p {
-    font-size: 28px;
+
+  .about-text-col p.para {
+    font-size: 22px;
     line-height: 32px;
   }
-}
-@media only screen and (min-width: 768px) {
-  .about-me {
-    width: 500px;
-    max-width: calc(100% - 70px);
-    transform: translateY(0%);
-  }
-  .about-me h3 {
-    font-size: 25px;
-    letter-spacing: 7px;
-  }
-  .about-me p {
-    font-size: 33px;
-    line-height: 36px;
-  }
-  .about-section {
-    opacity: 1;
+
+  .about-container {
+    padding: 0 40px;
   }
 }
+
 @media only screen and (min-width: 1025px) {
   .about-section {
-    width: var(--cWidth);
-    justify-content: right;
-    max-width: 1920px;
     height: var(--vh);
-    padding: 0px;
-    opacity: 1;
+    padding: 0 5%;
   }
-  .about-me {
-    padding: 0px;
-    width: 50%;
+
+  .about-container {
+    grid-template-columns: 4fr 5fr;
+    gap: 80px;
+    padding: 0;
   }
-  .about-me p {
-    font-size: 1.9vw;
-    line-height: 2.3vw;
+
+  .about-image-col {
+    justify-content: flex-end;
+    /* On desktop, image is left side */
+  }
+
+  .about-portrait {
+    max-width: 450px;
+  }
+
+  .about-text-col {
+    text-align: left;
+  }
+
+  .about-text-col p.para {
+    font-size: 1.6vw;
+    line-height: 1.6;
   }
 }
+
 @media only screen and (min-width: 1950px) {
-  .about-me p {
-    font-size: 2.5rem;
-    line-height: 2.7rem;
+  .about-text-col p.para {
+    font-size: 2.2rem;
+    line-height: 3rem;
   }
 }
