@@ -20,15 +20,14 @@ export const config = {
     },
     experiences: [
         {
-            position: "Research Contributor",
+            position: "AI Research Intern — Centre for Human-Centric AI (CHAI)",
             company: "IITM Pravartak Technologies Foundation",
-            period: "Jan 2025 – Present",
-            location: "Chennai",
-            description: "Contributing to research projects involving deep learning and natural language processing, focusing on real-world data analysis and AI model development.",
+            period: "Mar 2026 – Jun 2026 (Present)",
+            location: "Chennai, Tamil Nadu",
+            description: "Conducting applied AI research at CHAI focusing on deep learning and NLP models for accessibility and human-centric use cases.",
             responsibilities: [
-                "Developing deep learning models and NLP architectures",
-                "Analyzing real-world datasets for AI research",
-                "Collaborating on technological advancement initiatives"
+                "Conducting applied AI research at CHAI - designing and fine-tuning deep learning and NLP models focused on accessibility, real-world data pipelines, and human-centric use cases.",
+                "Collaborating with researchers on model architecture design, experimental evaluation, and iterative system optimization aimed at societal impact."
             ],
             technologies: ["Deep Learning", "NLP", "Python", "Data Analysis", "Research"]
         },
@@ -79,19 +78,19 @@ export const config = {
         },
         {
             id: 2,
-            title: "Temporal Gesture Intelligence Engine",
-            category: "AI / NLP",
-            technologies: "Python, MediaPipe, Bi-GRU, Conversational AI",
-            image: "/images/temporal_gesture.png",
-            description: "Built a motion-driven sign language framework supporting video-to-text and text-to-gesture interaction. Implemented MediaPipe keypoint extraction, Bi-GRU temporal modeling, and embedding-based retrieval for real-time accessibility."
+            title: "NavRakshak AI | Smart Tourist Safety System",
+            category: "Full Stack AI",
+            technologies: "Python, Blockchain, GPS/NavIC, Geo-Fencing, AI Anomaly Detection, React, Firebase",
+            image: "/images/navrakshak.png",
+            description: "AI-powered tourist safety platform for remote regions with real-time GPS/NavIC tracking, AI anomaly detection for distress patterns, geo-fencing alerts, SOS emergency module, and blockchain-based digital ID."
         },
         {
             id: 3,
-            title: "Telugu Data Augmentation for NLP",
-            category: "AI / NLP",
-            technologies: "Python, BERT, Universal Dependencies",
-            image: "/images/telugu.png",
-            description: "Created a Telugu data pipeline for balanced NER and POS annotations using Universal Dependencies standards. Fine-tuned a BERT-based model achieving 91.9% POS and 89% NER accuracy, generating 20K+ high-quality samples."
+            title: "Aegis XR | Immersive VR Rehabilitation System",
+            category: "VR / AR",
+            technologies: "Unity, Blender, C#, XR Interaction Toolkit, VR SDK",
+            image: "/images/aegis.png",
+            description: "Developed an immersive VR rehabilitation platform in Unity and Blender, enabling patients to perform interactive 3D therapeutic exercises targeting physical and cognitive recovery with real-time progress tracking."
         },
         {
             id: 4,
@@ -108,6 +107,22 @@ export const config = {
             technologies: "Flask, React, MongoDB Atlas, Docker",
             image: "/images/pricehawk.png",
             description: "Built a full-stack AI web application for real-time price tracking and future price prediction across e-commerce platforms. Implemented semantic product matching, intelligent deal recommendations, and time-series forecasting."
+        },
+        {
+            id: 6,
+            title: "Temporal Gesture Intelligence Engine",
+            category: "AI / NLP",
+            technologies: "Python, MediaPipe, Bi-GRU, Conversational AI",
+            image: "/images/temporal_gesture.png",
+            description: "Built a motion-driven sign language framework supporting video-to-text and text-to-gesture interaction. Implemented MediaPipe keypoint extraction, Bi-GRU temporal modeling, and embedding-based retrieval for real-time accessibility."
+        },
+        {
+            id: 7,
+            title: "Telugu Data Augmentation for NLP",
+            category: "AI / NLP",
+            technologies: "Python, BERT, Universal Dependencies",
+            image: "/images/telugu.png",
+            description: "Created a Telugu data pipeline for balanced NER and POS annotations using Universal Dependencies standards. Fine-tuned a BERT-based model achieving 91.9% POS and 89% NER accuracy, generating 20K+ high-quality samples."
         }
     ],
     contact: {

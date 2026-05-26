@@ -17,40 +17,42 @@ interface TechItem {
 
 const techItems: TechItem[] = [
   // AI / ML
-  { id: "tf", name: "TensorFlow", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg", url: "https://tensorflow.org", category: ["All", "AI / ML"] },
+  { id: "ml", name: "Machine Learning", icon: "https://api.iconify.design/carbon:machine-learning-model.svg?color=%238a2be2", url: "#", category: ["All", "AI / ML"] },
+  { id: "dl", name: "Deep Learning", icon: "https://api.iconify.design/carbon:network-4.svg?color=%2300bfff", url: "#", category: ["All", "AI / ML"] },
   { id: "pt", name: "PyTorch", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg", url: "https://pytorch.org", category: ["All", "AI / ML"] },
-  { id: "sl", name: "Scikit-learn", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/scikitlearn/scikitlearn-original.svg", url: "https://scikit-learn.org", category: ["All", "AI / ML"] },
+  { id: "tf", name: "TensorFlow", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg", url: "https://tensorflow.org", category: ["All", "AI / ML"] },
+  { id: "tr", name: "Transformers", icon: "https://api.iconify.design/carbon:model-builder.svg?color=%23ff4500", url: "#", category: ["All", "AI / ML"] },
+  { id: "nlp", name: "NLP", icon: "https://api.iconify.design/carbon:string-text.svg?color=%23ff1493", url: "#", category: ["All", "AI / ML"] },
+  { id: "genai", name: "Gen AI", icon: "https://api.iconify.design/carbon:data-1.svg?color=%2332cd32", url: "#", category: ["All", "AI / ML"] },
   { id: "cv", name: "OpenCV", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg", url: "https://opencv.org", category: ["All", "AI / ML"] },
   { id: "hf", name: "Hugging Face", icon: "https://huggingface.co/front/assets/huggingface_logo-noborder.svg", url: "https://huggingface.co", category: ["All", "AI / ML"] },
 
-  // Languages & Data
-  { id: "py", name: "Python", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg", url: "https://python.org", category: ["All", "Tools & Data"] },
-  { id: "np", name: "NumPy", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg", url: "https://numpy.org", category: ["All", "Tools & Data"] },
-  { id: "pd", name: "Pandas", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg", url: "https://pandas.pydata.org", category: ["All", "Tools & Data"] },
-  { id: "js", name: "JavaScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript", category: ["All", "Web & Cloud"] },
-  { id: "ts", name: "TypeScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg", url: "https://typescriptlang.org", category: ["All", "Web & Cloud"] },
+  // Tools & Data
+  { id: "py", name: "Python", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg", url: "https://python.org", category: ["All", "Tools & Data", "AI / ML"] },
+  { id: "jv", name: "Java", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg", url: "https://java.com", category: ["All", "Tools & Data"] },
+  { id: "np", name: "NumPy", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg", url: "https://numpy.org", category: ["All", "Tools & Data", "AI / ML"] },
+  { id: "jp", name: "Jupyter", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original.svg", url: "https://jupyter.org", category: ["All", "Tools & Data", "AI / ML"] },
+  { id: "kg", name: "Kaggle", icon: "https://cdn.simpleicons.org/kaggle/20BEFF", url: "https://kaggle.com", category: ["All", "Tools & Data", "AI / ML"] },
+  { id: "gc", name: "Google Colab", icon: "https://cdn.simpleicons.org/googlecolab/F9AB00", url: "https://colab.research.google.com/", category: ["All", "Tools & Data", "AI / ML"] },
+  { id: "pbi", name: "Power BI", icon: "https://upload.wikimedia.org/wikipedia/commons/c/cf/New_Power_BI_Logo.svg", url: "https://powerbi.microsoft.com/", category: ["All", "Tools & Data"] },
+  { id: "ls", name: "Looker Studio", icon: "https://cdn.simpleicons.org/looker/4285F4", url: "https://lookerstudio.google.com/", category: ["All", "Tools & Data"] },
+  { id: "cvn", name: "Canva", icon: "https://api.iconify.design/logos:canva.svg", url: "https://canva.com", category: ["All", "Tools & Data"] },
+  { id: "fg", name: "Figma", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg", url: "https://figma.com", category: ["All", "Tools & Data", "Web & Cloud"] },
+  { id: "gt", name: "Git/GitHub", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg", url: "https://github.com", category: ["All", "Tools & Data"] },
+  { id: "dk", name: "Docker", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg", url: "https://docker.com", category: ["All", "Tools & Data", "Backend & DB"] },
+  { id: "bl", name: "Blender", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/blender/blender-original.svg", url: "https://blender.org", category: ["All", "Tools & Data"] },
+  { id: "au", name: "Automation", icon: "https://api.iconify.design/mdi:cogs.svg?color=%23ff8c00", url: "#", category: ["All", "Tools & Data"] },
+  { id: "cc", name: "Claude Code", icon: "https://cdn.simpleicons.org/anthropic/CC9B7A", url: "https://anthropic.com", category: ["All", "Tools & Data"] },
+  { id: "vc", name: "Vibe Coding", icon: "https://api.iconify.design/carbon:code.svg?color=%23ff00ff", url: "#", category: ["All", "Tools & Data"] },
 
-  // Web & Cloud
-  { id: "rt", name: "React", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg", url: "https://react.dev", category: ["All", "Web & Cloud"] },
-  { id: "html", name: "HTML", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg", url: "https://developer.mozilla.org/en-US/docs/Web/HTML", category: ["All", "Web & Cloud"] },
-  { id: "css", name: "CSS", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg", url: "https://developer.mozilla.org/en-US/docs/Web/CSS", category: ["All", "Web & Cloud"] },
-  { id: "tw", name: "Tailwind", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg", url: "https://tailwindcss.com", category: ["All", "Web & Cloud"] },
-  { id: "fg", name: "Figma", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg", url: "https://figma.com", category: ["All", "Web & Cloud", "Tools & Data"] },
-  { id: "aws", name: "AWS", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg", url: "https://aws.amazon.com", category: ["All", "Web & Cloud", "Backend & DB"] },
+  // Web & Cloud / Mobile / Dev
+  { id: "as", name: "Android Studio", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/androidstudio/androidstudio-original.svg", url: "https://developer.android.com/studio", category: ["All", "Web & Cloud", "Tools & Data"] },
+  { id: "un", name: "Unity", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/unity/unity-original.svg", url: "https://unity.com", category: ["All", "Web & Cloud", "Tools & Data"] },
+  { id: "fl", name: "Flutter", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg", url: "https://flutter.dev", category: ["All", "Web & Cloud"] },
 
   // Backend & DB
-  { id: "nd", name: "Node.js", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg", url: "https://nodejs.org", category: ["All", "Backend & DB"] },
-  { id: "fk", name: "Flask", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg", url: "https://flask.palletsprojects.com", category: ["All", "Backend & DB"] },
   { id: "mq", name: "MySQL", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg", url: "https://mysql.com", category: ["All", "Backend & DB"] },
-  { id: "mg", name: "MongoDB", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg", url: "https://mongodb.com", category: ["All", "Backend & DB"] },
   { id: "fb", name: "Firebase", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg", url: "https://firebase.google.com", category: ["All", "Backend & DB", "Web & Cloud"] },
-
-  // Tools
-  { id: "dk", name: "Docker", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg", url: "https://docker.com", category: ["All", "Tools & Data", "Backend & DB"] },
-  { id: "gt", name: "Git", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg", url: "https://git-scm.com", category: ["All", "Tools & Data"] },
-  { id: "gh", name: "GitHub", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg", url: "https://github.com", category: ["All", "Tools & Data"] },
-  { id: "jp", name: "Jupyter", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original.svg", url: "https://jupyter.org", category: ["All", "Tools & Data", "AI / ML"] },
-  { id: "vs", name: "VS Code", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg", url: "https://code.visualstudio.com", category: ["All", "Tools & Data"] },
 ];
 
 const categories: Category[] = ["All", "AI / ML", "Backend & DB", "Web & Cloud", "Tools & Data"];
