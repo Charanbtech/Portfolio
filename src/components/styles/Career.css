@@ -151,7 +151,7 @@
 .career-info-in h3 {
   font-size: 42px;
   font-weight: 700;
-  color: #c0c0c5; /* Faded year to keep focus on role */
+  color: #666666; /* Darkened year for better visibility */
   margin: 0 0 10px 0;
   line-height: 1;
 }
@@ -162,7 +162,7 @@
   margin: 0;
   padding-left: 60px; /* Space from timeline */
   font-size: 16px;
-  color: #4a4a4a;
+  color: #1a1a1a; /* Darkened text for better visibility */
   line-height: 1.6;
   text-align: left;
   box-sizing: border-box;

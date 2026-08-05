@@ -48,7 +48,7 @@ const Contact = () => {
           <div className="contact-box">
             <h4>Email</h4>
             <p>
-              <a href={`mailto:${config.contact.email}`} data-cursor="disable">
+              <a href={`mailto:${config.contact.email}?subject=Connecting%20Regarding%20Portfolio&body=I%20explored%20your%20portfolio%20and%20was%20impressed%20by%20your%20work.%0A%0AI%20would%20love%20to%20connect%20regarding%20a%20potential%20project%20or%20role.`} data-cursor="disable">
                 {config.contact.email}
               </a>
             </p>
@@ -85,6 +85,13 @@ const Contact = () => {
               className="contact-social"
             >
               Instagram <MdArrowOutward />
+            </a>
+            <a
+              href={`mailto:${config.contact.email}?subject=Connecting%20Regarding%20Portfolio&body=I%20explored%20your%20portfolio%20and%20was%20impressed%20by%20your%20work.%0A%0AI%20would%20love%20to%20connect%20regarding%20a%20potential%20project%20or%20role.`}
+              data-cursor="disable"
+              className="contact-social"
+            >
+              Email <MdArrowOutward />
             </a>
           </div>
           <div className="contact-box">
