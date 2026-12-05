@@ -9,9 +9,27 @@
   max-width: var(--cMaxWidth);
   margin: auto;
   padding: 80px 5%;
+  overflow: clip;
+}
+
+/* Giant outlined word that travels sideways behind the content as you scroll */
+.about-ghost {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  translate: 0 -50%;
+  font: 900 clamp(120px, 24vw, 460px) / 1 "Geist", sans-serif;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(127, 64, 255, 0.13);
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
 }
 
 .about-container {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr;
   gap: 40px;
@@ -26,49 +44,98 @@
   order: 1;
 }
 
+.about-frame {
+  --ink: #0e0624;
+  position: relative;
+  width: 86%;
+  max-width: 380px;
+  aspect-ratio: 4 / 5;
+}
+
+/* Block that holds the photo */
+.about-block {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #e6dfd3;
+  box-shadow: 0 30px 60px rgba(40, 20, 90, 0.22);
+}
+
+/* Three nested layers, one job each, so no two animations share a transform:
+   .about-pan follows the scroll on phones, .about-shot is the entrance zoom,
+   .about-zoom is the camera push-in on desktop. */
+.about-pan,
+.about-shot,
+.about-zoom {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+/* The camera zooms about the face */
+.about-shot {
+  transform: scale(1.12);
+  transform-origin: 47% 34%;
+}
+
+.about-zoom {
+  transform-origin: 47% 34%;
+}
+
 .about-portrait {
+  position: absolute;
+  inset: 0;
+  display: block;
   width: 100%;
-  max-width: 350px;
-  height: auto;
+  height: 100%;
   object-fit: cover;
-  border-radius: 12px;
-  /* 1. Soft fade effect mask mapping to the right */
-  -webkit-mask-image: linear-gradient(to right, black 80%, transparent 100%);
-  mask-image: linear-gradient(to right, black 80%, transparent 100%);
-  /* 3. Soft shadow underneath */
-  filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.06));
-
-  /* 2. Setup starting state for scroll animation */
-  opacity: 0;
-  transform: translateY(20px);
-  will-change: transform, opacity, filter;
-  transition: transform 300ms ease, filter 300ms ease;
-
-  /* 7. Consistency - subtle purple accent */
-  border-bottom: 2px solid rgba(194, 164, 255, 0.1);
+  object-position: 46% 50%;
 }
 
-/* IntersectionObserver trigger */
-.about-portrait.animate-in {
-  animation: aboutImageLoad 700ms ease-in-out forwards;
+/* Print-style crop marks at the corners */
+.about-mark {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 0 solid var(--ink);
 }
 
-/* 4. Slight hover effect */
-.about-portrait.animate-in:hover {
-  transform: scale(1.02);
-  filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.1)) brightness(1.03);
+.about-mark-tl {
+  top: -12px;
+  left: -12px;
+  border-width: 2px 0 0 2px;
 }
 
-@keyframes aboutImageLoad {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
+.about-mark-tr {
+  top: -12px;
+  right: -12px;
+  border-width: 2px 2px 0 0;
+}
 
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.about-mark-bl {
+  bottom: -12px;
+  left: -12px;
+  border-width: 0 0 2px 2px;
+}
+
+.about-mark-br {
+  right: -12px;
+  bottom: -12px;
+  border-width: 0 2px 2px 0;
+}
+
+.about-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+}
+
+/* No will-change here: one layer per word made the whole section heavy to scale. */
+.about-word {
+  display: inline-block;
 }
 
 .about-text-col {
@@ -76,36 +143,107 @@
   text-align: left;
 }
 
-.about-text-col h3.title {
+.about-title {
+  display: flex;
+  flex-wrap: wrap;
   font-size: 18px;
   text-transform: uppercase;
   letter-spacing: 4px;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--accentColor);
   margin-bottom: 15px;
 }
 
-.about-text-col p.para {
+.about-statement {
+  font-size: clamp(1.55rem, 2.55vw, 3.1rem);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: #141414;
+  margin: 0 0 26px;
+  text-wrap: balance;
+}
+
+.about-word-accent {
+  background: linear-gradient(100deg, #5a22c8, #7f40ff 55%, #a987ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.about-title-mask {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.about-title-char {
+  display: inline-block;
+}
+
+.about-para {
   font-size: 18px;
   font-weight: 400;
-  line-height: 1.6;
-  color: #1a1a1a;
+  line-height: 1.65;
+  color: #4a4a52;
   text-align: left;
   margin-bottom: 20px;
+  word-spacing: 0.15em;
+  text-rendering: optimizeLegibility;
 }
-.about-text-col p.para:last-child {
+
+.about-para:last-child {
   margin-bottom: 0;
 }
 
+.about-top-skills {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.about-top-skills-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  color: rgba(26, 26, 26, 0.5);
+}
+
+.about-top-skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.about-skill-pill {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(127, 64, 255, 0.08);
+  border: 1px solid rgba(127, 64, 255, 0.25);
+  color: #1a1a1a;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.about-skill-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--accentColor);
+}
+
 @media only screen and (min-width: 768px) {
-  .about-text-col h3.title {
+  .about-title {
+  display: flex;
+  flex-wrap: wrap;
     font-size: 22px;
     letter-spacing: 6px;
   }
 
-  .about-text-col p.para {
-    font-size: 22px;
-    line-height: 32px;
+  .about-para {
+    font-size: 18px;
+    line-height: 1.7;
   }
 
   .about-container {
@@ -115,8 +253,9 @@
 
 @media only screen and (min-width: 1025px) {
   .about-section {
-    height: var(--vh);
-    padding: 0 5%;
+    min-height: var(--vh);
+    height: auto;
+    padding: 80px 5%;
   }
 
   .about-container {
@@ -127,26 +266,22 @@
 
   .about-image-col {
     justify-content: flex-end;
-    /* On desktop, image is left side */
   }
 
-  .about-portrait {
-    max-width: 450px;
+  .about-frame {
+    width: 100%;
+    max-width: min(440px, 56svh);
   }
 
-  .about-text-col {
-    text-align: left;
-  }
-
-  .about-text-col p.para {
-    font-size: 1.6vw;
-    line-height: 1.6;
+  .about-para {
+    font-size: max(17px, 1.08vw);
+    line-height: 1.65;
   }
 }
 
 @media only screen and (min-width: 1950px) {
-  .about-text-col p.para {
-    font-size: 2.2rem;
-    line-height: 3rem;
+  .about-para {
+    font-size: 1.45rem;
+    line-height: 1.7;
   }
 }

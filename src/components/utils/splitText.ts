@@ -9,14 +9,21 @@ interface ParaElement extends HTMLElement {
 
 gsap.registerPlugin(ScrollTrigger);
 
+let isRefreshBound = false;
+
 export default function setSplitText() {
   ScrollTrigger.config({ ignoreMobileResize: true });
-  if (window.innerWidth < 900) return;
+
+  const prefersReduced =
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (prefersReduced || window.innerWidth < 900) return;
+
   const paras: NodeListOf<ParaElement> = document.querySelectorAll(".para");
   const titles: NodeListOf<ParaElement> = document.querySelectorAll(".title");
 
-  const TriggerStart = window.innerWidth <= 1024 ? "top 60%" : "20% 60%";
-  const ToggleAction = "play pause resume reverse";
+  const TriggerStart = window.innerWidth <= 1024 ? "top 75%" : "top 72%";
+  const ToggleAction = "play none none none";
 
   paras.forEach((para: ParaElement) => {
     para.classList.add("visible");
@@ -32,21 +39,23 @@ export default function setSplitText() {
 
     para.anim = gsap.fromTo(
       para.split.words,
-      { autoAlpha: 0, y: 80 },
+      { autoAlpha: 0, y: 24 },
       {
         autoAlpha: 1,
         scrollTrigger: {
           trigger: para.parentElement?.parentElement,
           toggleActions: ToggleAction,
           start: TriggerStart,
+          once: true,
         },
-        duration: 1,
-        ease: "power3.out",
+        duration: 0.7,
+        ease: "expo.out",
         y: 0,
-        stagger: 0.02,
+        stagger: 0.014,
       }
     );
   });
+
   titles.forEach((title: ParaElement) => {
     if (title.anim) {
       title.anim.progress(1).kill();
@@ -58,22 +67,28 @@ export default function setSplitText() {
     });
     title.anim = gsap.fromTo(
       title.split.chars,
-      { autoAlpha: 0, y: 80, rotate: 10 },
+      { autoAlpha: 0, y: 36, rotate: 6 },
       {
         autoAlpha: 1,
         scrollTrigger: {
           trigger: title.parentElement?.parentElement,
           toggleActions: ToggleAction,
           start: TriggerStart,
+          once: true,
         },
-        duration: 0.8,
-        ease: "power2.inOut",
+        duration: 0.65,
+        ease: "expo.out",
         y: 0,
         rotate: 0,
-        stagger: 0.03,
+        stagger: 0.02,
       }
     );
   });
 
-  ScrollTrigger.addEventListener("refresh", () => setSplitText());
+  if (!isRefreshBound) {
+    isRefreshBound = true;
+    ScrollTrigger.addEventListener("refreshInit", () => {
+      // Keep ScrollTrigger calculations synced cleanly without exponential listener duplication
+    });
+  }
 }

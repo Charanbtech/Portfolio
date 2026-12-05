@@ -1,432 +1,290 @@
 .whatIDO {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  place-items: center;
   position: relative;
-  opacity: 1;
-  height: 100vh;
   width: var(--cWidth);
   max-width: 1920px;
   margin: auto;
+  padding: 130px 0 120px;
   z-index: 9;
 }
 
-.what-box {
-  width: 50%;
+.wid-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(40px, 6vw, 120px);
+  align-items: start;
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0 4%;
+}
+
+/* ---------- Heading (holds its place on desktop while the rows scroll) ---------- */
+
+.wid-head {
   display: flex;
-  justify-content: center;
-  position: relative;
-  z-index: 9;
+  flex-direction: column;
+  gap: clamp(22px, 3vw, 44px);
 }
 
-.what-box h2 {
-  font-size: calc(4vw + 25px);
-  line-height: calc(4vw + 20px);
-  font-weight: 600;
-  margin-right: 10%;
-  margin-bottom: 100px;
+.wid-title {
+  margin: 0;
+  font-size: clamp(56px, 7.2vw, 148px);
+  line-height: 0.92;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  color: #141414;
 }
 
-.hat-h2 {
+.wid-title-line {
+  display: block;
+  white-space: nowrap;
+}
+
+.wid-char-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* room for the italic slant so letters are not shaved by the mask */
+  padding: 0.04em 0.06em 0.08em 0;
+  margin: -0.04em -0.06em -0.08em 0;
+}
+
+.wid-char {
+  display: inline-block;
+}
+
+.wid-char-italic {
   font-style: italic;
+  font-weight: 300;
 }
 
-.do-h2 {
+.wid-char-accent {
   color: var(--accentColor);
 }
 
-.what-box-in {
+.wid-counter {
+  display: none;
+  align-items: center;
+  gap: 16px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  line-height: 1.4;
+  color: #141414;
+  font-variant-numeric: tabular-nums;
+}
+
+.wid-counter-mask {
+  display: block;
+  height: 1.4em;
+  overflow: hidden;
+}
+
+.wid-counter-track {
+  display: flex;
   flex-direction: column;
-  height: 600px;
-  margin-left: 200px;
-  position: relative;
-  display: flex;
 }
 
-.what-content {
-  width: 450px;
-  height: 33.33%;
-  min-height: 33.33%;
-  transition: 0.5s;
-  /* border: 0.5px dashed rgba(255, 255, 255, 0.3); */
-  position: relative;
-  padding: 50px;
-  box-sizing: border-box;
+.wid-counter-track > span {
+  display: block;
+  height: 1.4em;
+  color: var(--accentColor);
 }
 
-.what-noTouch:hover,
-.what-content-active {
-  min-height: 50%;
-  padding: 40px 50px;
+.wid-counter-rule {
+  width: 64px;
+  height: 1.5px;
+  background: rgba(127, 64, 255, 0.45);
 }
 
-.what-noTouch:hover~.what-content,
-.what-box-in:hover .what-noTouch:not(:hover),
-.what-content.what-sibling {
-  min-height: 25%;
-  padding: 10px 50px;
+.wid-counter-total {
+  color: rgba(20, 20, 20, 0.45);
 }
 
-.what-content h3 {
-  font-size: 35px;
-  letter-spacing: 1px;
+/* The rolling counter only makes sense when the heading is held and motion is on. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 901px) {
+  .wid-counter {
+    display: flex;
+  }
+}
+
+/* ---------- The three disciplines ---------- */
+
+.wid-list {
+  list-style: none;
   margin: 0;
+  padding: 0;
 }
 
-.what-content p {
-  font-size: 14px;
-  line-height: 18px;
-  font-weight: 200;
-  letter-spacing: 0.7px;
+.wid-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(96px, 11vw, 200px) minmax(0, 1fr);
+  gap: clamp(18px, 2.4vw, 44px);
+  padding: clamp(34px, 3.4vw, 56px) clamp(0px, 1.4vw, 24px) clamp(38px, 3.8vw, 64px);
 }
 
-.what-content h4 {
-  font-weight: 300;
-  letter-spacing: 1px;
-  margin: 0px;
-  font-size: 14px;
-  opacity: 0.3;
-}
-
-/* Text hidden by default — GSAP animates it in on scroll */
-.what-content-in {
-  opacity: 0;
-  height: 100%;
-  overflow: hidden;
-}
-
-/* Corner brackets — hidden by default, snap in via .what-corners-in (added by GSAP) */
-.what-content::before,
-.what-corner::before,
-.what-content::after,
-.what-corner::after {
-  content: "";
-  width: 10px;
-  height: 10px;
-  position: absolute;
-  border: 3px solid currentColor;
-  opacity: 0;
-  transition: opacity 0.12s ease;
-}
-
-/* When GSAP adds .what-corners-in to the section, all corners snap visible */
-.what-corners-in .what-content::before,
-.what-corners-in .what-corner::before,
-.what-corners-in .what-content::after,
-.what-corners-in .what-corner::after {
-  opacity: 1;
-}
-
-.what-content::before {
-  top: -2px;
-  left: -2px;
-  border-right: none;
-  border-bottom: none;
-}
-
-.what-corner::before {
-  top: -2px;
-  right: -2px;
-  border-left: none;
-  border-bottom: none;
-}
-
-.what-content::after {
-  bottom: -2px;
-  left: -2px;
-  border-top: none;
-  border-right: none;
-}
-
-.what-corner::after {
-  bottom: -2px;
-  right: -2px;
-  border-left: none;
-  border-top: none;
-}
-
-.what-arrow {
-  position: absolute;
-  bottom: 20px;
-  right: 20px;
-  width: 25px;
-  height: 25px;
-  border: 1px solid #1a1a1a;
-}
-
-.what-arrow::before {
-  content: "";
-  position: absolute;
-  top: 40%;
-  left: 50%;
-  transform: translate(-50%, -50%) rotate(-45deg);
-  border-left: 1px solid #1a1a1a;
-  border-bottom: 1px solid #1a1a1a;
-  transition: 0.5s;
-  width: 10px;
-  height: 10px;
-}
-
-.what-noTouch:hover .what-arrow::before,
-.what-content-active .what-arrow::before {
-  transform: translate(-50%, -20%) rotate(-225deg);
-}
-
-/* Horizontal border lines — GSAP animates scaleX on the SVG from center outward */
-.what-border1 {
+/* Thin rule that draws across the top of each row */
+.wid-rule {
   position: absolute;
   top: 0;
+  left: 0;
   width: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  height: 100%;
-  /* no overflow clipping: GSAP uses scaleX on the SVG, not max-width */
+  height: 1.5px;
+  background: linear-gradient(90deg, #45198f, #7f40ff 55%, #b49bff);
+  opacity: 0.55;
+  transform-origin: 0 50%;
+}
+
+/* Soft wash that rises behind a row under the cursor */
+.wid-row::before {
+  content: "";
+  position: absolute;
+  inset: 1.5px 0 0;
+  background: linear-gradient(180deg, rgba(127, 64, 255, 0.07), rgba(127, 64, 255, 0.015));
+  border-radius: 0 0 18px 18px;
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
   pointer-events: none;
 }
 
-.what-border1 svg {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
+.wid-num,
+.wid-body {
+  position: relative;
 }
 
-/* Vertical border lines — GSAP animates scaleY on the SVG from center outward */
-.what-border2 {
-  position: absolute;
-  top: 50%;
-  width: 100%;
-  left: 0;
-  transform: translateY(-50%);
-  height: 100%;
-  /* no overflow clipping: GSAP uses scaleY on the SVG, not max-height */
-  pointer-events: none;
-}
-
-.what-border2 svg {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-/* second .what-content-in rule (layout) */
-.what-content-in {
-  height: 100%;
+/* Outlined numeral with a gradient-filled twin on top; the twin is unveiled on scroll. */
+.wid-num {
   overflow: hidden;
+  align-self: start;
+  font-size: clamp(64px, 7.4vw, 150px);
+  line-height: 0.9;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  padding-bottom: 0.06em;
 }
 
-.what-content-in h5 {
-  font-weight: 300;
-  opacity: 0.5;
-  font-size: 12px;
-  letter-spacing: 1px;
-  font-family: "Geist", sans-serif;
-  margin-bottom: 5px;
+.wid-num-inner {
+  position: relative;
+  display: inline-block;
 }
 
-
-
-.what-content-flex {
-  display: flex;
-  gap: 5px;
-  flex-wrap: wrap;
+.wid-num-line {
+  display: block;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(127, 64, 255, 0.55);
 }
 
-.what-tags {
-  font-size: 13px;
+.wid-num-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(200deg, #b49bff, #7f40ff 45%, #45198f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.wid-body {
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wid-row-title {
+  margin: 0;
+  font-size: clamp(28px, 2.9vw, 52px);
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #141414;
+}
+
+.wid-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.wid-word {
+  display: inline-block;
+}
+
+.wid-desc {
+  margin: 14px 0 0;
+  font-size: clamp(14px, 1.05vw, 17px);
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: var(--accentColor);
+}
+
+.wid-details {
+  margin: 12px 0 0;
+  max-width: 60ch;
+  font-size: clamp(15px, 1.08vw, 18px);
+  line-height: 1.65;
   font-weight: 400;
-  padding: 2px 7px;
-  background-color: rgba(0, 0, 0, 0.05);
-  border: 1px solid rgba(0, 0, 0, 0.2);
-  border-radius: 30px;
+  color: #4a4a52;
 }
 
-@media only screen and (max-width: 1600px) {
-  .what-box h2 {
-    margin-right: 18%;
-  }
+.wid-tools-label {
+  margin: 24px 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  color: rgba(26, 26, 26, 0.5);
 }
 
-@media only screen and (max-width: 1400px) {
-  .what-box h2 {
-    margin-right: 20%;
-  }
-
-  .what-box-in {
-    height: 500px;
-  }
-
-  .what-content h3 {
-    font-size: 28px;
-  }
-
-  .what-content {
-    padding: 30px;
-    width: 400px;
-  }
-
-  .what-content p {
-    font-size: 13px;
-  }
-
-  .what-noTouch:hover,
-  .what-content-active {
-    padding: 20px 30px;
-  }
-
-  .what-noTouch:hover~.what-content,
-  .what-box-in:hover .what-noTouch:not(:hover),
-  .what-content.what-sibling {
-    padding: 10px 30px;
-  }
-
-  .what-tags {
-    font-size: 12px;
-  }
+.wid-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-@media only screen and (max-width: 1400px) {
-  .what-box-in {
-    margin-left: 50px;
-  }
-
-  .what-content {
-    width: 380px;
-  }
+.wid-tag {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(127, 64, 255, 0.08);
+  border: 1px solid rgba(127, 64, 255, 0.25);
+  color: #1a1a1a;
 }
 
-@media only screen and (max-width: 1024px) {
-  .whatIDO {
-    height: auto;
-    padding: 50px 0px;
-    padding-bottom: 50px;
+@media (hover: hover) and (pointer: fine) {
+  .wid-row:hover::before {
+    transform: scaleY(1);
   }
 
-  .what-box-in {
-    height: 600px;
-    margin-left: -50px;
-  }
-
-  .what-content {
-    padding: 50px;
-    width: 500px;
-  }
-
-  .what-content p {
-    font-size: 14px;
-  }
-
-  .what-noTouch:hover,
-  .what-content-active {
-    min-height: 50%;
-    padding: 50px;
-  }
-
-  .what-noTouch:hover~.what-content,
-  .what-box-in:hover .what-noTouch:not(:hover),
-  .what-content.what-sibling {
-    min-height: 25%;
-    padding: 10px 50px;
+  .wid-row:hover .wid-body {
+    transform: translateX(12px);
   }
 }
 
 @media only screen and (max-width: 900px) {
   .whatIDO {
-    flex-direction: column;
+    padding: 70px 0 60px;
   }
 
-  .what-box h2 {
-    margin: 50px 0;
-    font-size: 55px;
-    line-height: 53px;
+  .wid-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    padding: 0 12px;
   }
 
-  .what-box:first-child {
-    justify-content: left;
+  .wid-title {
+    font-size: clamp(54px, 15vw, 96px);
   }
 
-  .what-box:last-child {
-    height: 600px;
+  .wid-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 28px 0 34px;
   }
 
-  .what-box {
-    width: 500px;
-    max-width: calc(100% - 50px);
-    margin: auto;
-  }
-
-  .what-content {
-    width: 100%;
-  }
-
-  .what-box-in {
-    margin-left: 0px;
-    height: 550px;
-  }
-
-  .what-content h5,
-  .what-content-flex {
-    opacity: 0;
-    transition: 0.3s;
-  }
-
-  .what-noTouch:hover h5,
-  .what-content-active h5,
-  .what-noTouch:hover .what-content-flex,
-  .what-content-active .what-content-flex {
-    opacity: 1;
-  }
-
-  .what-content {
-    padding: 30px;
-  }
-
-  .what-content p {
-    font-size: 11px;
-  }
-
-  .what-noTouch:hover,
-  .what-content-active {
-    padding: 10px 30px;
-  }
-
-  .what-tags {
-    font-size: 11px;
-  }
-
-  .what-noTouch:hover~.what-content,
-  .what-box-in:hover .what-noTouch:not(:hover),
-  .what-content.what-sibling {
-    padding: 5px 30px;
-  }
-
-  .what-content h3 {
-    font-size: 25px;
-  }
-}
-
-@media only screen and (max-width: 550px) {
-  .whatIDO {
-    place-items: inherit;
-    align-items: start;
-    justify-content: left;
-  }
-
-  .what-box {
-    max-width: calc(100% - 25px);
-    margin: 0;
-  }
-}
-
-@media only screen and (min-width: 1950px) {
-  .what-box h2 {
-    font-size: 7rem;
-    line-height: 6.8rem;
+  .wid-num {
+    font-size: 64px;
   }
 }

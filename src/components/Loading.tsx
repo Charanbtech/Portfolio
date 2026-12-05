@@ -1,62 +1,37 @@
 import { useEffect, useState } from "react";
-import "./styles/Loading.css";
 import { useLoading } from "../context/LoadingProvider";
+import { initialFX } from "./utils/initialFX";
+import "./styles/Loading.css";
 
-const Loading = () => {
-  const { setIsLoading, isMainMounted } = useLoading();
-  const [isLoaded, setIsLoaded] = useState(false);
-  const [clicked, setClicked] = useState(false);
+export default function Loading() {
+  const { isMainMounted, setIsLoading } = useLoading();
+  const [opening, setOpening] = useState(false);
 
   useEffect(() => {
-    // Only set loaded once the main container is mounted
-    if (isMainMounted) {
-      const timer = setTimeout(() => {
-        setIsLoaded(true);
-      }, 100);
-      return () => clearTimeout(timer);
-    }
+    if (!isMainMounted) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const timer = window.setTimeout(() => setOpening(true), reduced ? 0 : 1550);
+    return () => window.clearTimeout(timer);
   }, [isMainMounted]);
 
-  // Auto-transition to portfolio
   useEffect(() => {
-    if (isLoaded && !clicked) {
-      const autoClickTimer = setTimeout(() => {
-        setClicked(true);
-      }, 100); // 100ms delay on Welcome screen before auto transitioning
-      return () => clearTimeout(autoClickTimer);
-    }
-  }, [isLoaded, clicked]);
-
-  // When the button clicks (whether user or auto-transition), trigger the app start sequence
-  useEffect(() => {
-    if (clicked) {
-      import("./utils/initialFX").then((module) => {
-        if (module.initialFX) {
-          module.initialFX();
-        }
-        // Wait for the button animation to fly off screen, then unmount the overlay
-        setTimeout(() => {
-          setIsLoading(false);
-        }, 900);
-      });
-    }
-  }, [clicked, setIsLoading]);
+    if (!opening) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const timer = window.setTimeout(() => {
+      initialFX();
+      setIsLoading(false);
+    }, reduced ? 0 : 900);
+    return () => window.clearTimeout(timer);
+  }, [opening, setIsLoading]);
 
   return (
-    <>
-      <div className="loading-screen">
-        <div className={`loading-wrap ${clicked ? "loading-clicked" : ""}`}>
-          <div className={`loading-button loading-complete`}>
-            <div className="loading-content2">
-              <span>Welcome</span>
-            </div>
-          </div>
-        </div>
+    <div className={`loading-screen${opening ? " is-opening" : ""}`} role="status" aria-label="Opening Charan B’s portfolio">
+      <div className="welcome-type" aria-hidden="true">
+        <span className="welcome-hello">Hello.</span>
+        <span className="welcome-vanakkam" lang="ta">வணக்கம்.</span>
       </div>
-    </>
+      <div className="welcome-credit" aria-hidden="true">Charan B <i /> Portfolio</div>
+      <div className="loading-wrap" aria-hidden="true" />
+    </div>
   );
-};
-
-export default Loading;
-
-
+}

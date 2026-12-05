@@ -1,13 +1,9 @@
-@import url("https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap");
-
 :root {
   font-family: "Geist", sans-serif;
-
   font-optical-sizing: auto;
   font-style: normal;
   line-height: 1.5;
-  scroll-behavior: smooth;
-  color-scheme: light dark;
+  color-scheme: light;
   color: #1a1a1a;
   background-color: var(--backgroundColor);
 
@@ -19,25 +15,28 @@
   -webkit-user-select: none;
   -moz-user-select: none;
   --accentColor: #7f40ff;
+  --accentSecondary: #0ea5e9;
   --backgroundColor: #f7f7f7;
   --vh: 100vh;
   --vh: 100svh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 *, *::before, *::after {
   box-sizing: border-box;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+h1, h2, h3, h4, h5, h6 {
   font-family: "Geist", sans-serif;
 }
 
-/* GSAP SplitText spans — restore word spacing removed by splitting */
 .split-word {
   display: inline-block;
   margin-right: 0.28em;
@@ -50,14 +49,21 @@ h6 {
 
 body {
   overflow: hidden;
+  margin: 0;
+  height: auto;
+  background-color: var(--backgroundColor);
+  flex-grow: 1;
+  --cWidth: calc(100% - 30px);
+  --cMaxWidth: 1920px;
+  max-width: 100vw;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
 }
 
-/* Ensure smooth anchoring under the fixed header */
 *[id] {
   scroll-margin-top: 90px;
 }
 
-/* Allow scrolling on mobile */
 @media only screen and (max-width: 768px) {
   body {
     overflow: auto !important;
@@ -72,7 +78,6 @@ body {
     touch-action: manipulation;
   }
 
-  /* Ensure no fixed elements block scrolling */
   .container-main {
     position: static !important;
     height: auto !important;
@@ -93,28 +98,16 @@ main {
   transition: 0.3s;
 }
 
+/* Plays once and then lets go: a "forwards" fill kept the whole page promoted to its own
+   compositor layer for the rest of the visit. */
 .main-active {
-  opacity: 0;
-  animation: fadeIn 1s 1;
-  animation-fill-mode: forwards;
+  animation: fadeIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 1 backwards;
 }
 
 @keyframes fadeIn {
-  100% {
-    opacity: 1;
+  0% {
+    opacity: 0;
   }
-}
-
-body {
-  margin: 0;
-  height: auto;
-  background-color: var(--backgroundColor);
-  flex-grow: 1;
-  --cWidth: calc(100% - 30px);
-  --cMaxWidth: 1920px;
-  max-width: 100vw;
-  overflow-x: hidden;
-  -webkit-overflow-scrolling: touch;
 }
 
 .main-body {
@@ -136,10 +129,6 @@ body {
   position: relative;
 }
 
-.split-line {
-  overflow: hidden;
-}
-
 .split-h2 {
   overflow: hidden;
   display: flex;
@@ -156,65 +145,16 @@ body {
   }
 }
 
-.techstack {
-  width: 100%;
-  position: relative;
-  height: var(--vh);
-  min-height: 100vh;
-  margin: 0 auto;
-  margin-top: 0;
-  margin-bottom: 0;
-  padding-top: 150px;
-  padding-bottom: 150px;
-  background: linear-gradient(180deg, rgba(247, 247, 247, 0.95) 0%, rgba(247, 247, 247, 0.98) 100%);
-  background-color: var(--backgroundColor);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-}
-
-.techstack::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background:
-    radial-gradient(circle at 20% 50%, rgba(127, 64, 255, 0.1) 0%, transparent 50%),
-    radial-gradient(circle at 80% 50%, rgba(127, 64, 255, 0.08) 0%, transparent 50%);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.techstack>* {
-  position: relative;
-  z-index: 1;
-}
-
-.techstack h2 {
-  font-size: 80px;
-  text-align: center;
-  position: absolute;
-  width: 100%;
-  top: 150px;
-  left: 0;
-  font-weight: 400;
-  text-transform: uppercase;
-  z-index: 3;
-  margin: 0;
-}
-
 @media screen and (min-width: 768px) {
   body {
     --cWidth: 94%;
   }
 }
 
-@media screen and (max-width: 900px) {
-  .techstack h2 {
-    font-size: 40px;
-  }
+html {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
 }

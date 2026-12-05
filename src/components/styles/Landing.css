@@ -1,12 +1,134 @@
-
-
 .landing-section {
   width: 100vw;
   max-width: 100vw;
   margin: auto;
   position: relative;
   height: var(--vh);
-  overflow-x: hidden;
+  min-height: 600px;
+  overflow: hidden;
+  --hero-word-top: clamp(72px, 10svh, 104px);
+  --hero-word-size: min(23.4vw, 40svh);
+  --person-h: 116svh;
+  --person-w: calc(var(--person-h) * 0.3494);
+  --person-top: calc(var(--hero-word-top) + var(--hero-word-size) * 0.2);
+  --person-left: calc(71% - var(--person-w) / 2);
+}
+
+/* ---------- Layered stage: glow → giant word → portrait ---------- */
+.hero-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Portrait dissolves into the page at the bottom edge */
+.hero-stage::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 18%;
+  background: linear-gradient(transparent, var(--backgroundColor));
+}
+
+.hero-glow {
+  position: absolute;
+  left: calc(var(--person-left) + var(--person-w) / 2 - 34svh);
+  top: 22svh;
+  width: 68svh;
+  height: 68svh;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(127, 64, 255, 0.2) 0%, rgba(14, 165, 233, 0.07) 45%, transparent 68%);
+}
+
+.hero-word-wrap {
+  position: absolute;
+  top: var(--hero-word-top);
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform;
+}
+
+.hero-word {
+  display: flex;
+  font: 900 var(--hero-word-size) / 0.8 "Geist", sans-serif;
+  white-space: nowrap;
+}
+
+/* Each letter is a window holding two faces: solid and outline */
+.hero-letter {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  padding: 0.05em 0 0.03em;
+  margin-right: -0.045em;
+}
+
+.hero-face {
+  display: block;
+  /* These letters roll on a loop for as long as they are on screen, so they keep their layers. */
+  will-change: transform;
+}
+
+.hero-face-solid {
+  color: #6d33e6;
+  background: linear-gradient(180deg, #45198f 8%, #7f40ff 62%, #b49bff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-face-line {
+  position: absolute;
+  left: 0;
+  top: 0.05em;
+  /* Filled with the page colour and painted over the stroke, so the font's overlapping contours stay hidden */
+  color: var(--backgroundColor);
+  -webkit-text-stroke: max(3px, 0.016em) #7f40ff;
+  paint-order: stroke fill;
+  transform: translateY(112%);
+}
+
+.hero-person {
+  position: absolute;
+  top: var(--person-top);
+  left: var(--person-left);
+  height: var(--person-h);
+  width: var(--person-w);
+  will-change: transform;
+}
+
+.hero-person-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Monochrome copy cut into vertical slats; each slat wipes in on its own beat */
+.hero-slats {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-slat {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: calc(100% / 7 + 0.5px);
+  /* Pre-toned copy of the cut-out: a live grayscale filter had to be re-run on every frame of the wipe */
+  background: url("/images/charan_cutout_mono.webp") no-repeat;
+  background-size: 700% 100%;
+  clip-path: inset(0% 0% 100% 0%);
+}
+
+.hero-person img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 18%;
 }
 
 .landing-container {
@@ -14,248 +136,46 @@
   margin: auto;
   height: 100%;
   position: relative;
+  z-index: 3;
   max-width: var(--cMaxWidth);
   display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  gap: 2rem;
-  padding: 0 5%;
+  align-items: flex-end;
+  padding: 0 5% clamp(36px, 8svh, 84px);
+  pointer-events: none;
 }
 
 .landing-content-left {
-  flex: 1;
+  width: min(46%, 600px);
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: flex-start;
   text-align: left;
   position: relative;
-  z-index: 10;
+  pointer-events: auto;
 }
 
-/* Subtle radial gradient behind the heading text */
-.landing-content-left::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 30%;
-  transform: translate(-50%, -50%);
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(127, 64, 255, 0.12) 0%, transparent 60%);
-  z-index: -1;
-  pointer-events: none;
-}
-
-.landing-content-right {
-  flex: 1;
-  display: flex;
-  justify-content: flex-end;
+.landing-eyebrow {
+  display: inline-flex;
   align-items: center;
-  position: relative;
-  z-index: 2;
-  opacity: 0;
-  animation: fadeInSlow 2s ease-in forwards 0.5s;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: rgba(26, 26, 26, 0.75);
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(127, 64, 255, 0.22);
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+  backdrop-filter: blur(10px);
 }
 
-.hero-portrait {
-  width: 100%;
-  max-width: 450px;
-  height: auto;
-  object-fit: contain;
-  /* 1. Soft fade effect mask mapping to the left into the background */
-  -webkit-mask-image: linear-gradient(to left, black 65%, transparent 100%);
-  mask-image: linear-gradient(to left, black 65%, transparent 100%);
-  /* 3. Soft shadow underneath */
-  filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.08));
-  /* 4. Scale in effect & 2. Floating combined */
-  opacity: 0;
-  animation:
-    portraitLoad 700ms ease-in-out forwards,
-    subtleFloat 6s ease-in-out infinite 700ms;
-  transition: transform 300ms ease, filter 300ms ease;
-  will-change: transform, opacity, filter;
-}
-
-/* 5. Slight hover effect */
-.hero-portrait:hover {
-  transform: scale(1.02);
-  filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.12)) brightness(1.03);
-}
-
-@keyframes fadeInSlow {
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes portraitLoad {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes subtleFloat {
-
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-5px);
-  }
-}
-
-.landing-circle1 {
-  top: 0%;
-  left: 0%;
-  z-index: 0;
-  position: fixed;
-  width: 200px;
-  height: 200px;
-  background-color: #fb8dff;
-  box-shadow: inset -50px 40px 50px rgba(84, 0, 255, 0.4);
-  filter: blur(80px);
+.landing-eyebrow-dot {
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  opacity: 0.15;
-  animation: loadingCircle 5s linear infinite;
-}
-
-
-
-@keyframes loadingCircle {
-  0% {
-    transform: translate(-95%, -75%) rotateZ(0deg);
-  }
-
-  100% {
-    transform: translate(-95%, -75%) rotateZ(360deg);
-  }
-}
-
-.landing-circle2 {
-  top: 50%;
-  right: 0%;
-  transform: translate(calc(100% - 2px), -50%);
-  z-index: 0;
-  position: fixed;
-  display: none;
-  width: 150px;
-  height: 150px;
-  background-color: #fb8dff;
-  box-shadow: inset -50px 40px 50px rgba(84, 0, 255, 0.4);
-  filter: blur(70px);
-  border-radius: 50%;
-  opacity: 0.15;
-  animation: loadingCircle2 5s linear infinite;
-}
-
-@keyframes loadingCircle2 {
-  100% {
-    transform: translate(calc(100% - 2px), -50%) rotate(360deg);
-  }
-}
-
-.landing-video,
-.landing-image {
-  position: absolute;
-  bottom: 0;
-  height: 95%;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.landing-image img {
-  height: 100%;
-  z-index: 2;
-  position: relative;
-}
-
-.character-rim {
-  position: absolute;
-  width: 400px;
-  height: 400px;
-  z-index: 1;
-  background-color: #f59bf8;
-  transform: translate(-50%, 36%) scaleX(1.4);
-  box-shadow: inset 66px 35px 85px 0px rgba(85, 0, 255, 0.65);
-  filter: blur(50px);
-  border-radius: 50%;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, 100%) scale(1.4);
-  opacity: 0;
-}
-
-.character-model {
-  height: 80%;
-  height: 80vh;
-  position: absolute;
-  max-width: 1920px;
-  max-height: 1080px;
-  transform: translateX(-50%);
-  width: 100%;
-  left: 50%;
-  z-index: 0;
-  bottom: 50px;
-  pointer-events: inherit;
-}
-
-.character-model::after {
-  content: "";
-  width: 100vw;
-  height: 250px;
-  background-image: linear-gradient(to bottom,
-      transparent,
-      var(--backgroundColor) 70%);
-  bottom: -50px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 9;
-  position: absolute;
-}
-
-.character-model::before {
-  content: "";
-  width: 100vw;
-  height: 700px;
-  background-color: var(--backgroundColor);
-  top: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 9;
-  position: absolute;
-}
-
-.character-loaded .character-rim {
-  animation: backlight 3s forwards;
-  animation-delay: 0.3s;
-  opacity: 0;
-}
-
-.character-model canvas {
-  position: relative;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.character-hover {
-  position: absolute;
-  width: 280px;
-  height: 280px;
-  top: 50%;
-  left: 50%;
-  z-index: 3;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
+  background: var(--accentColor);
+  box-shadow: 0 0 8px rgba(127, 64, 255, 0.65);
 }
 
 .landing-intro {
@@ -265,14 +185,14 @@
 
 .typewriter-name {
   margin: 0;
-  margin-top: -10px;
+  margin-top: -6px;
   letter-spacing: 2px;
-  font-size: 38px;
-  line-height: 1.1;
+  font-size: clamp(2rem, 3.5vw, 3.6rem);
+  line-height: 1.08;
   font-weight: 700;
   font-family: "Geist", sans-serif;
   color: #1a1a1a;
-  min-height: 48px;
+  min-height: 58px;
   display: flex;
   align-items: center;
 }
@@ -280,10 +200,10 @@
 .typewriter-name .blinking-cursor {
   font-weight: 300;
   font-size: 1em;
-  color: var(--accentColor, #6830ff);
+  color: var(--accentColor);
   animation: blink 1s step-end infinite;
   display: inline-block;
-  margin-left: 2px;
+  margin-left: 3px;
   transform: translateY(-2px);
 }
 
@@ -299,227 +219,171 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 12px;
-  margin-top: 5px;
+  margin-top: 8px;
 }
 
 h2.landing-info-h2 {
   color: var(--accentColor);
-  font-size: 18px;
+  font-size: clamp(1.15rem, 1.8vw, 1.75rem);
   width: 100%;
   margin: 0;
   font-family: "Geist", sans-serif;
   font-weight: 600;
-  position: relative;
 }
 
 .landing-tagline {
   font-size: 16px;
-  line-height: 1.6;
-  color: rgba(0, 0, 0, 0.6);
-  max-width: 600px;
+  line-height: 1.55;
+  color: rgba(26, 26, 26, 0.8);
+  max-width: 580px;
   margin: 0;
-  font-weight: 400;
+  font-weight: 500;
 }
 
-@media screen and (min-width: 500px) {
-  .landing-circle2 {
-    display: block;
-  }
-
-  .character-model {
-    z-index: 0;
-  }
-
-  .typewriter-name {
-    font-size: 45px;
-    min-height: 55px;
-  }
-
-  h2.landing-info-h2 {
-    font-size: 20px;
-  }
+.landing-subtagline {
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(26, 26, 26, 0.56);
+  max-width: 560px;
+  margin: 0;
 }
 
-@media screen and (min-width: 768px) {
-  .character-model {
-    height: 80vh;
-  }
-
-  .typewriter-name {
-    font-size: 60px;
-    line-height: 1.1;
-    min-height: 70px;
-  }
-
-  h2.landing-info-h2 {
-    font-size: 22px;
-  }
-
-  .landing-tagline {
-    font-size: 18px;
-  }
+.landing-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
 }
 
-@media screen and (min-width: 1025px) {
-  .character-model {
-    display: none;
-  }
+.landing-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.25s ease;
 }
 
-@media screen and (min-width: 1200px) {}
-
-@media screen and (min-width: 1600px) {
-  .typewriter-name {
-    font-size: 80px;
-    line-height: 1.1;
-    min-height: 90px;
-  }
-
-  h2.landing-info-h2 {
-    font-size: 28px;
-  }
-
-  .landing-tagline {
-    font-size: 20px;
-  }
+.landing-btn-primary {
+  background: linear-gradient(135deg, #7f40ff 0%, #5b21b6 100%);
+  color: #ffffff;
+  border: 1px solid rgba(127, 64, 255, 0.4);
+  box-shadow: 0 10px 26px rgba(127, 64, 255, 0.26);
 }
 
-/* Remove mobile photo and ensure 3D character is always hidden on mobile */
+.landing-btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.28) 50%, transparent 75%);
+  transform: translateX(-110%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.landing-btn-primary:hover::after {
+  transform: translateX(110%);
+}
+
+.landing-btn-primary:hover {
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(127, 64, 255, 0.36);
+}
+
+.landing-btn-secondary {
+  background: rgba(255, 255, 255, 0.85);
+  color: #1a1a1a;
+  border: 1px solid rgba(26, 26, 26, 0.14);
+  backdrop-filter: blur(12px);
+}
+
+.landing-btn-secondary:hover {
+  color: var(--accentColor);
+  border-color: var(--accentColor);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.landing-circle1 {
+  top: 0%;
+  left: 0%;
+  z-index: 0;
+  position: fixed;
+  width: 200px;
+  height: 200px;
+  background-color: #fb8dff;
+  box-shadow: inset -50px 40px 50px rgba(84, 0, 255, 0.4);
+  filter: blur(80px);
+  border-radius: 50%;
+  opacity: 0.15;
+  transform: translate(-95%, -75%);
+  pointer-events: none;
+}
+
+.landing-circle2 {
+  top: 50%;
+  right: 0%;
+  transform: translate(calc(100% - 2px), -50%);
+  z-index: 0;
+  position: fixed;
+  display: block;
+  width: 150px;
+  height: 150px;
+  background-color: #fb8dff;
+  box-shadow: inset -50px 40px 50px rgba(84, 0, 255, 0.4);
+  filter: blur(70px);
+  border-radius: 50%;
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.character-model {
+  display: none;
+}
+
 @media only screen and (max-width: 768px) {
-  .character-model {
-    display: none !important;
+  .landing-section {
+    height: auto;
+    min-height: 100svh;
+    padding-bottom: 72px;
+    --hero-word-top: 76px;
+    --hero-word-size: 23.4vw;
+    --person-h: 150vw;
+    --person-left: calc(50% - var(--person-w) / 2);
   }
 
-  .landing-section,
+  .hero-stage {
+    position: relative;
+    height: calc(var(--hero-word-top) + 104vw);
+    overflow: hidden;
+  }
+
+  .hero-glow { top: 30vw; left: calc(50% - 45vw); width: 90vw; height: 90vw; }
+
   .landing-container {
-    height: auto !important;
-    min-height: 100vh;
-    max-width: 100vw;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    padding-bottom: 40px;
+    height: auto;
+    display: block;
+    padding: 0 6%;
+    margin-top: -4vw;
   }
 
   .landing-content-left {
+    width: 100%;
     align-items: center;
     text-align: center;
-    width: 100%;
   }
 
-  .landing-content-left::before {
-    display: none;
-  }
-
-  .landing-content-right {
-    display: flex;
-    justify-content: center;
-    width: 100%;
-    order: 2;
-    margin-top: 10px;
-    opacity: 1;
-    animation: none;
-  }
-
-  /* Fix spacing between name and subtitle */
-  .landing-intro {
-    position: relative !important;
-    top: auto !important;
-    left: auto !important;
-    right: auto !important;
-    bottom: auto !important;
-    transform: none !important;
-    padding-top: 90px; /* Push content down below the floating navbar */
-    margin-bottom: 20px;
-    z-index: 10;
-    text-align: center;
-    width: 100% !important;
-    order: 1;
-    height: auto !important;
-  }
-
-  .typewriter-name {
-    word-spacing: 0.1em;
-    font-size: 40px !important;
-    /* Ensure nice size */
-    line-height: 1.2 !important;
-    margin: 0;
-    min-height: 48px;
-  }
-
-  /* Ensure name parts display correctly */
-  .typewriter-name br {
-    display: block;
-    /* Keep break on mobile for 2 lines, or use display:none for 1 line */
-    content: " ";
-    /* Fallback */
-    margin-bottom: 5px;
-  }
-
-  /* Subtitles Container */
   .landing-info {
-    position: relative !important;
-    top: auto !important;
-    left: auto !important;
-    right: auto !important;
-    bottom: auto !important;
-    transform: none !important;
-    text-align: center;
-    margin-top: 20px;
-    /* Space between name and subtitles */
-    z-index: 10;
-    background: transparent;
-    padding-bottom: 50px;
-    /* Add bottom padding for scroll space */
-    display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 10px;
-    height: auto !important;
-    /* Force auto height */
-    width: 100% !important;
-    order: 3;
-    /* Third: Subtitles */
-  }
-
-  .landing-info h3 {
     text-align: center;
-    display: none;
-    /* Hide 'An' if not needed, or keep it static */
   }
 
-  /* Force static positioning to prevent overlaps */
-  .landing-info h2,
-  h2.landing-info-h2,
-  .landing-h2-1,
-  .landing-h2-info {
-    position: static !important;
-    display: block;
-    width: auto;
-    margin: 0 !important;
-    font-size: 20px !important;
-    line-height: 1.5 !important;
-    white-space: normal;
-    text-align: center;
-    height: auto !important;
-    transform: none !important;
-    /* Remove any transforms */
-  }
-
-
-
-  .hero-portrait {
-    width: 100%;
-    max-width: 95%; /* Make the hero image fill most of the screen nicely */
-    height: auto;
-    margin-top: 10px;
-    object-fit: contain;
-    /* Add fade mask to bottom on mobile */
-    -webkit-mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
-    mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
-    filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.08));
-    animation: portraitLoad 700ms ease-in-out forwards !important;
-    /* No float loop on mobile */
-    pointer-events: none;
+  .landing-cta-row {
+    justify-content: center;
   }
 }

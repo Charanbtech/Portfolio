@@ -25,7 +25,7 @@ const App = () => {
         <Route
           path="/myworks"
           element={
-            <Suspense fallback={<div>Loading...</div>}>
+            <Suspense fallback={<div style={{ color: "#1a1a1a", padding: "48px", textAlign: "center" }}>Loading...</div>}>
               <MyWorks />
             </Suspense>
           }

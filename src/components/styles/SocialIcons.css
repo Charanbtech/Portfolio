@@ -6,11 +6,17 @@
   z-index: 99;
   left: 50%;
   transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.social-icons,
+.resume-button {
+  pointer-events: auto;
 }
 
 .social-icons {
   position: absolute;
-  left: -20px;
+  left: -12px;
   bottom: 20px;
   display: none;
   flex-direction: column;
@@ -19,51 +25,62 @@
   padding: 10px;
 }
 
-.social-icons:hover {
-  transition: 0.3s;
-}
-
-.social-icons a:hover {
-  color: var(--accentColor, #6830ff);
-  /* transform: scale(1.2); */
-}
-
 .social-icons span {
-  width: 50px;
-  height: 50px;
+  width: 44px;
+  height: 44px;
   position: relative;
   display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .social-icons a {
-  --siLeft: 50%;
-  --siTop: 50%;
-  position: absolute;
-  left: var(--siLeft, 50%);
-  top: var(--siTop, 50%);
-  transform: translate(-50%, -50%);
   display: flex;
-  font-size: 23px;
-  will-change: left, top;
-  transition: transform 0.3s ease-out;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 22px;
+  color: #1a1a1a;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease, background-color 0.25s ease;
+}
+
+.social-icons a:hover {
+  color: var(--accentColor);
+  background-color: rgba(127, 64, 255, 0.08);
+  transform: translateY(-3px) scale(1.08);
 }
 
 .resume-button {
   position: absolute;
   z-index: 99;
   display: flex;
-  gap: 5px;
-  bottom: 40px;
+  align-items: center;
+  gap: 6px;
+  bottom: 36px;
   right: 10px;
   width: auto;
   text-wrap: nowrap;
-  letter-spacing: 4px;
-  font-size: 15px;
+  letter-spacing: 3.5px;
+  font-size: 14px;
   line-height: 15px;
   font-weight: 600;
   color: #5e5e5e;
   cursor: pointer;
-  transition: 0.5s;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.resume-button:hover {
+  color: var(--accentColor);
+  transform: translateY(-2px);
+}
+
+.resume-button span {
+  color: #1a1a1a;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
 }
 
 @media only screen and (max-width: 768px) {
@@ -75,48 +92,22 @@
   }
 }
 
-.resume-button:hover {
-  color: #1a1a1a;
-}
-
-div.resume-button span {
-  color: #1a1a1a;
-  font-size: 17px;
-  margin-top: -1px;
-  display: flex;
-  align-items: center;
-}
-
-.check-line {
-  position: fixed;
-  top: 655px;
-  left: 0;
-  height: 1px;
-  background-color: #1a1a1a;
-  width: 100%;
-  z-index: 99999;
-}
-
 @media only screen and (min-width: 900px) {
   .social-icons {
     display: flex;
-    gap: 20px;
+    gap: 14px;
   }
-
   .social-icons a {
-    font-size: 28px;
+    font-size: 24px;
   }
 }
 
 @media only screen and (min-width: 768px) {
   .resume-button {
-    transform: none;
-    font-size: 20px;
+    font-size: 18px;
     line-height: 20px;
   }
-
-  div.resume-button span {
-    font-size: 23px;
-    margin-top: -1.5px;
+  .resume-button span {
+    font-size: 21px;
   }
 }

@@ -1,299 +1,416 @@
-/* --- Professional Platinum Bento Theme --- */
-
 .techstack-new {
   position: relative;
   width: 100%;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  overflow: hidden;
-  padding: 120px 0;
-  /* Premium Light Background matching the rest of the site */
-  background-color: #f5f5f7; 
+  padding: 130px 0 120px;
+  background-color: var(--backgroundColor);
+  overflow: clip;
 }
 
-/* Subtle background circles for depth */
-.tech-bg-circle {
+/* Giant outlined word that travels sideways behind the heading as you scroll */
+.ts-ghost {
   position: absolute;
-  border-radius: 50%;
-  filter: blur(60px);
-  z-index: 1;
+  top: 50px;
+  left: 0;
+  font: 900 clamp(110px, 21vw, 400px) / 1 "Geist", sans-serif;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(127, 64, 255, 0.13);
   pointer-events: none;
-  opacity: 0.4;
+  user-select: none;
+  will-change: transform;
 }
 
-.circle-1 {
-  width: 400px;
-  height: 400px;
-  background: radial-gradient(circle, rgba(127, 64, 255, 0.15), transparent 70%);
-  top: 10%;
-  left: -5%;
-}
-
-.circle-2 {
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(200, 200, 255, 0.2), transparent 70%);
-  bottom: 10%;
-  right: -5%;
-}
-
-.circle-3 {
-  width: 300px;
-  height: 300px;
-  background: radial-gradient(circle, rgba(127, 64, 255, 0.1), transparent 70%);
-  top: 40%;
-  right: 20%;
-}
-
-/* Content Container */
-.techstack-content {
+.ts-content {
   position: relative;
-  z-index: 2;
   width: 100%;
-  max-width: var(--cMaxWidth);
+  max-width: 1500px;
+  margin: 0 auto;
   padding: 0 5%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
 }
 
-/* Header Group */
-.techstack-header-group {
-  text-align: center;
-  max-width: 700px;
-  margin-bottom: 50px;
+/* ---------- Heading ---------- */
+
+.ts-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  margin-bottom: clamp(36px, 4vw, 64px);
+  padding-top: clamp(40px, 6vw, 110px);
 }
 
-.techstack-header {
-  font-size: 65px;
+.ts-title {
+  margin: 0;
+  font-size: clamp(54px, 7.4vw, 136px);
+  line-height: 0.95;
+  white-space: nowrap;
   font-weight: 700;
-  color: #1a1a1a;
-  margin-bottom: 20px;
-  letter-spacing: 1px;
+  letter-spacing: -0.04em;
+  color: #141414;
 }
 
-.techstack-header span:first-child {
-  color: #1a1a1a;
+.ts-title-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0 0.05em 0.12em 0;
+  margin: 0 -0.05em -0.12em 0;
 }
 
-.techstack-header span:last-child {
-  background: linear-gradient(45deg, #6830ff, #b359ff, #40c4ff, #6830ff);
-  background-size: 300% 300%;
+.ts-title-word {
+  display: inline-block;
+}
+
+.ts-title-accent {
+  background: linear-gradient(100deg, #45198f, #7f40ff 55%, #b49bff);
   -webkit-background-clip: text;
   background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: txtGradientFlow 5s ease infinite;
+  color: transparent;
 }
 
-@keyframes txtGradientFlow {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-.techstack-subtitle {
-  font-size: 18px;
-  color: #666;
+.ts-subtitle {
+  margin: 0;
+  max-width: 40ch;
+  font-size: clamp(16px, 1.2vw, 20px);
   line-height: 1.6;
+  color: #4a4a52;
 }
 
-/* Interactive Filter Tabs */
-.techstack-filters {
+@media only screen and (min-width: 1025px) {
+  .ts-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 60px;
+  }
+
+  .ts-subtitle {
+    padding-bottom: 0.9em;
+  }
+}
+
+/* ---------- Filters ---------- */
+
+.ts-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 15px;
-  justify-content: center;
-  margin-bottom: 60px;
-  z-index: 10;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 28px;
+  margin-bottom: 30px;
 }
 
-.filter-btn {
-  background: rgba(255, 255, 255, 0.5);
-  border: 1px solid rgba(0, 0, 0, 0.05);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  padding: 12px 25px;
-  border-radius: 30px;
+.ts-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ts-filter {
+  position: relative;
+  padding: 0;
+  border: 1px solid rgba(127, 64, 255, 0.28);
+  border-radius: 999px;
+  background: #fff;
+  font: inherit;
   font-size: 14px;
   font-weight: 600;
-  color: #555;
+  color: #2a2a30;
   cursor: pointer;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
-  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  transition: color 0.6s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.filter-btn:hover {
-  background: rgba(255, 255, 255, 0.9);
-  color: #1a1a1a;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+/* Dark ink that wipes across the chosen filter */
+.ts-filter::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 999px;
+  background: linear-gradient(100deg, #2a0f5c, #45198f 45%, #7f40ff);
+  clip-path: inset(0 100% 0 0 round 999px);
+  transition: clip-path 0.8s cubic-bezier(0.76, 0, 0.24, 1);
 }
 
-.filter-btn.active {
-  background: linear-gradient(135deg, #1a1a1a, #333333);
+.ts-filter.active::before {
+  clip-path: inset(0 0% 0 0 round 999px);
+}
+
+.ts-filter.active {
   color: #fff;
-  border-color: #333;
-  box-shadow: 0 10px 25px rgba(26, 26, 26, 0.3), 0 0 15px rgba(104, 48, 255, 0.4);
-  transform: translateY(-2px);
 }
 
-/* 3D Bento Grid Layout */
-.techstack-bento-grid {
+.ts-filter-label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 20px;
+}
+
+.ts-filter-count {
+  min-width: 26px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(127, 64, 255, 0.1);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  transition: background-color 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ts-filter.active .ts-filter-count {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.ts-filter:focus-visible,
+.ts-tile:focus-visible {
+  outline: 2px solid var(--accentColor);
+  outline-offset: 3px;
+}
+
+.ts-status {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(20, 20, 20, 0.45);
+  font-variant-numeric: tabular-nums;
+}
+
+.ts-status-now {
+  color: var(--accentColor);
+}
+
+/* ---------- The wall of tools ---------- */
+
+.ts-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-  gap: 20px;
-  width: 100%;
-  max-width: 1100px;
-  perspective: 1200px; /* Enable 3D perspective for cards */
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: 16px;
 }
 
-/* Grid Cards (Glassmorphic) */
-.bento-card {
+.ts-tile {
+  --wave: 0;
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 0.94;
+  border-radius: 18px;
   text-decoration: none;
-  background: rgba(255, 255, 255, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  border-radius: 20px;
-  padding: 30px 20px;
+  color: #1a1a1a;
+}
+
+.ts-tile.is-off {
+  pointer-events: none;
+}
+
+/* Outline that eases out from behind the tile under the cursor */
+.ts-tile-line {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid rgba(127, 64, 255, 0.55);
+  border-radius: 18px;
+  opacity: 0;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
+}
+
+.ts-tile-face {
+  position: absolute;
+  inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05), inset 0 0 15px rgba(255, 255, 255, 0.7);
-  transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
-  transform-style: preserve-3d;
-  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(127, 64, 255, 0.16);
+  border-radius: 18px;
+  background: #fff;
+  transition: border-color 0.6s ease;
 }
 
-/* Card State Filtering (Base states - GSAP handles transitions) */
-.active-card {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.inactive-card {
-  opacity: 0.15;
-  filter: grayscale(100%);
-  pointer-events: none;
-  background: rgba(255, 255, 255, 0.1);
-}
-
-/* 3D Magnetic Hover Effect */
-.bento-card.active-card:hover {
-  background: rgba(255, 255, 255, 0.98);
-  border-color: rgba(127, 64, 255, 0.4);
-  box-shadow: 
-    0 40px 80px rgba(127, 64, 255, 0.25), 
-    0 15px 35px rgba(0, 0, 0, 0.1),
-    inset 0 0 30px rgba(255, 255, 255, 1);
-  z-index: 10;
-}
-
-/* Card Glow Effect */
-.card-glow {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  border-radius: 20px;
-  background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(127, 64, 255, 0.35), transparent 40%);
-  opacity: 0;
-  transition: opacity 0.5s ease;
-  pointer-events: none;
-  z-index: 1;
-  mix-blend-mode: overlay;
-}
-
-.bento-card:hover .card-glow {
-  opacity: 1;
-}
-
-/* Inner Content for Parallax */
-.bento-card-inner {
+.ts-tile-inner {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 15px;
-  transform: translateZ(20px); /* Pushes content forward in 3D space */
-  transition: transform 0.3s ease;
+  gap: 14px;
+  padding: 0 10px;
+  transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--wave) * 55ms);
 }
 
-.bento-logo-wrapper {
-  width: 65px;
-  height: 65px;
+.ts-logo {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.8);
-  box-shadow: inset 0 2px 15px rgba(255,255,255,0.8), 0 5px 20px rgba(0,0,0,0.06);
-  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  padding: 14px;
-  position: relative;
-  z-index: 2;
+  width: 46px;
+  height: 46px;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.bento-card.active-card:hover .bento-logo-wrapper {
-  transform: scale(1.25) translateZ(45px);
-  background: #ffffff;
-  box-shadow: 0 20px 45px rgba(127, 64, 255, 0.3), inset 0 0 15px rgba(255,255,255,1);
-  border: 1px solid rgba(127, 64, 255, 0.2);
-}
-
-.bento-logo-wrapper img {
+.ts-logo img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  transition: all 0.3s ease;
 }
 
-.bento-card.inactive-card img {
-  opacity: 0.5;
-}
-
-.bento-name {
-  font-size: 16px;
+.ts-logo-fallback {
+  font-size: 18px;
   font-weight: 800;
-  color: #444;
-  letter-spacing: 0.5px;
+  color: var(--accentColor);
+}
+
+.ts-name {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
   text-align: center;
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  position: relative;
-  z-index: 2;
+  color: #2a2a30;
+  transition: color 0.5s ease;
 }
 
-.bento-card.active-card:hover .bento-name {
-  color: var(--accentColor, #6830ff);
-  transform: translateZ(35px) scale(1.1);
-  text-shadow: 0 8px 15px rgba(127, 64, 255, 0.2);
+/* Page-coloured shutter. Closed before the wall is revealed and over tools outside the
+   chosen discipline; each one opens on its diagonal's turn, alternating up and down. */
+.ts-cover {
+  position: absolute;
+  inset: -1px;
+  background: var(--backgroundColor);
+  transform: scaleY(0);
+  transition: transform 1.1s cubic-bezier(0.87, 0, 0.13, 1);
+  transition-delay: calc(var(--wave) * 55ms);
 }
 
-/* Responsive Grid Adjustments */
-@media screen and (max-width: 900px) {
-  .techstack-header { font-size: 50px; }
-  .techstack-bento-grid {
-    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-    gap: 15px;
+.ts-armed:not(.ts-in) .ts-cover,
+.ts-tile.is-off .ts-cover {
+  transform: scaleY(1);
+}
+
+.ts-armed:not(.ts-in) .ts-tile-inner,
+.ts-tile.is-off .ts-tile-inner {
+  transform: scale(1.22);
+}
+
+.ts-tile.is-off .ts-tile-face {
+  border-color: rgba(127, 64, 255, 0.1);
+}
+
+/* Filtering after the reveal answers faster than the entrance wave. */
+.ts-in .ts-cover,
+.ts-in .ts-tile-inner {
+  transition-delay: calc(var(--wave) * 28ms);
+}
+
+@keyframes ts-shutter-open {
+  from {
+    transform: scaleY(1);
   }
-  .bento-card { padding: 20px 15px; }
-  .bento-logo-wrapper { width: 40px; height: 40px; }
-  .bento-name { font-size: 12px; }
+  to {
+    transform: scaleY(0);
+  }
 }
 
-@media screen and (max-width: 600px) {
-  .techstack-header { font-size: 38px; }
-  .techstack-subtitle { font-size: 15px; }
-  .techstack-filters { gap: 10px; }
-  .filter-btn { padding: 10px 18px; font-size: 13px; }
-  
-  .techstack-bento-grid {
-    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
-    gap: 12px;
+@keyframes ts-settle {
+  from {
+    transform: scale(1.22);
   }
-  .bento-card { border-radius: 15px; padding: 15px 10px; }
-  .bento-logo-wrapper { width: 35px; height: 35px; }
-  .bento-name { font-size: 11px; }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Keep clear of the fixed social icons on the left edge. */
+@media only screen and (min-width: 1025px) {
+  .ts-content {
+    padding: 0 max(5%, 100px);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ts-filter:not(.active):hover {
+    border-color: var(--accentColor);
+    color: var(--accentColor);
+  }
+
+  .ts-tile:hover .ts-tile-line {
+    opacity: 1;
+    transform: translate(7px, 7px);
+  }
+
+  .ts-tile:hover .ts-tile-face {
+    border-color: rgba(127, 64, 255, 0.5);
+  }
+
+  .ts-tile:hover .ts-logo {
+    transform: scale(1.12);
+  }
+
+  .ts-tile:hover .ts-name {
+    color: var(--accentColor);
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  .techstack-new {
+    padding: 80px 0 70px;
+  }
+
+  .ts-ghost {
+    top: 30px;
+  }
+
+  .ts-content {
+    padding: 0 16px;
+  }
+
+  .ts-filters {
+    gap: 8px;
+  }
+
+  .ts-filter {
+    font-size: 13px;
+  }
+
+  .ts-filter-label {
+    padding: 9px 14px;
+  }
+
+  .ts-grid {
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 10px;
+  }
+
+  /* Phones: tools outside the chosen discipline leave the wall instead of leaving gaps,
+     and the ones that join open their shutter as they arrive. */
+  .ts-tile.is-off {
+    display: none;
+  }
+
+  .ts-in .ts-cover {
+    transition: none;
+    animation: ts-shutter-open 1.1s cubic-bezier(0.87, 0, 0.13, 1) both;
+    animation-delay: calc(var(--wave) * 40ms);
+  }
+
+  .ts-in .ts-tile-inner {
+    transition: none;
+    animation: ts-settle 1.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--wave) * 40ms);
+  }
+
+  .ts-tile,
+  .ts-tile-line,
+  .ts-tile-face {
+    border-radius: 14px;
+  }
+
+  .ts-tile-inner {
+    gap: 9px;
+    padding: 0 6px;
+  }
+
+  .ts-logo {
+    width: 34px;
+    height: 34px;
+  }
+
+  .ts-name {
+    font-size: 12px;
+  }
 }
